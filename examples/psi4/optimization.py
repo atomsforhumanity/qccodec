@@ -32,7 +32,7 @@ prog_input = ProgramInput(
     program="psi4",
     calctype=CalcType.optimization,
     structure=structure,
-    model=Model(method="wb97x-d", basis="def2-svp"),
+    model=Model(method="wb97x-d3bj", basis="def2-tzvp"),
     keywords={
         # optking settings:
         "g_convergence": "gau",  # or "qchem", "gau_tight", "gau_verytight", ...

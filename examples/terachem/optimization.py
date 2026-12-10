@@ -38,7 +38,9 @@ prog_input = ProgramInput(
     program="terachem",
     calctype=CalcType.optimization,
     structure=structure,
-    model=Model(method="wb97xd3", basis="def2-svp"),
+    model=Model(
+        method="wb97xd3", basis="def2-svp"
+    ),  # wB97X-D3: TeraChem has no wB97X-D3BJ
     keywords={
         "purify": "no",
         "new_minimizer": "yes",  # required

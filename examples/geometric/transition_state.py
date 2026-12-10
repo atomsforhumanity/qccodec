@@ -54,7 +54,7 @@ gradient_program = ProgramSpec(
 # gradient_program = ProgramSpec(
 #     program="psi4",
 #     calctype=CalcType.gradient,
-#     model=Model(method="wb97x-d", basis="def2-svp"),
+#     model=Model(method="wb97x-d3bj", basis="def2-tzvp"),
 #     cmdline_args=["-n", "1", "--memory", "2GB"],
 # )
 

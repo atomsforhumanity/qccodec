@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### Changed
 
+- Examples and docs use ωB97X-D3BJ/def2-TZVP (Psi4 `wb97x-d3bj`, ORCA `wB97X-D3BJ`) instead of ωB97X-D/def2-SVP and ωB97X-D3/def2-SVP. TeraChem has no ωB97X-D3BJ, so its examples keep `wb97xd3`/def2-SVP (def2-TZVP needs a TeraChem build with f functions), and say so. The decoding guide encodes an ORCA input.
 - The docs are built with [afh-docs](https://github.com/atomsforhumanity/afh-docs), AFH's shared setup on Zensical, and are versioned: [qccodec.docs.afh.org](https://qccodec.docs.afh.org/) redirects to `latest/` (the newest release), each minor release has its own copy (`X.Y/`) and `next/` follows the `next` branch, with a version selector. Every site publishes `llms.txt`, `llms-full.txt` and a Markdown copy of each page for agents. Links to the old unversioned pages redirect to `latest/`.
 
 ## [0.22.0] - 2026-11-19

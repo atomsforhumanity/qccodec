@@ -37,7 +37,7 @@ prog_input = ProgramInput(
     program="psi4",
     calctype=CalcType.transition_state,
     structure=structure,
-    model=Model(method="wb97x-d", basis="def2-svp"),
+    model=Model(method="wb97x-d3bj", basis="def2-tzvp"),
     keywords={
         "geom_maxiter": 50,
         # "full_hess_every": 3,  # recompute the exact Hessian every 3 steps

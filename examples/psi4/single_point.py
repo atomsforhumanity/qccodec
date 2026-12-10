@@ -5,7 +5,7 @@ Requires: ``pip install qccompute[qccodec]`` and Psi4 on PATH, e.g.
 
 How the codec talks to Psi4 (https://psicode.org/psi4manual/master/):
 
-- ``model.method`` and ``model.basis`` become Psi4's method string, e.g. "wb97x-d/def2-svp".
+- ``model.method`` and ``model.basis`` become Psi4's method string, e.g. "wb97x-d3bj/def2-tzvp".
   Leave ``basis`` out for composite methods such as "mp2/cc-pv[dt]z".
 - ``keywords`` go to ``psi4.set_options`` unchanged, so use Psi4's option names.
   Module-scoped options are written "module__option", e.g. "scf__maxiter".
@@ -34,7 +34,7 @@ prog_input = ProgramInput(
     program="psi4",
     calctype=calctype,
     structure=structure,
-    model=Model(method="wb97x-d", basis="def2-svp"),  # e.g. "b3lyp-d3bj"/"def2-tzvp"
+    model=Model(method="wb97x-d3bj", basis="def2-tzvp"),  # wB97X with D3(BJ) dispersion
     keywords={
         # Any Psi4 option, exactly as in Psi4's documentation:
         # "scf_type": "pk",  # exact integrals instead of density fitting
