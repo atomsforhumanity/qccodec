@@ -26,7 +26,7 @@ uv run pytest -m integration          # real programs via qccompute (uv sync --g
 uv run ruff check --fix . && uv run ruff format .
 uv run mypy
 uv run pre-commit run --all-files     # exactly what CI checks
-uv run mkdocs serve                   # docs preview (docs/, examples/, codec docstrings)
+uv run --group docs afh-docs serve    # docs preview (docs/, examples/, codec docstrings)
 ```
 
 Use `uv add` / `uv remove` for dependencies; never edit `uv.lock` by hand.
