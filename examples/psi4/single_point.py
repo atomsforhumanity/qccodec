@@ -1,7 +1,8 @@
 """Psi4 single point: energy, gradient, or Hessian.
 
 Requires: ``pip install qccompute[qccodec]`` and Psi4 on PATH, e.g.
-``conda install -c conda-forge psi4`` (add ``pyddx`` for ddX implicit solvent).
+``conda install -c conda-forge psi4 dftd3-python`` (dftd3-python for D3 dispersion,
+as in "wb97x-d3bj"; add ``pyddx`` for ddX implicit solvent).
 
 How the codec talks to Psi4 (https://psicode.org/psi4manual/master/):
 
