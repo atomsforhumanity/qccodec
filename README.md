@@ -64,7 +64,7 @@ data.energy, data.hessian, data.vibrational_analysis
 qccodec terachem hessian tc.out > data.json
 ```
 
-See [Decoding program output](https://qccodec.docs.afh.org/guides/decoding/) for directories, failed calculations, and encoding without running.
+See [Decoding program output](https://qccodec.docs.afh.org/latest/guides/decoding/) for directories, failed calculations, and encoding without running.
 
 ## Supported programs
 
@@ -72,25 +72,25 @@ Each program has a documentation page and a runnable example script for every ca
 
 | `program` | Calculation types | Notes |
 | --- | --- | --- |
-| [`crest`](https://qccodec.docs.afh.org/programs/crest/) | energy, gradient, hessian, optimization, conformer_search | GFN-xTB and GFN-FF built in |
-| [`dftbplus`](https://qccodec.docs.afh.org/programs/dftbplus/) | energy, gradient, hessian, optimization | DFTB3, SCC-DFTB, DFTB, and xTB; parameter-set settings from qcref |
-| [`geometric`](https://qccodec.docs.afh.org/programs/geometric/) | optimization, transition_state, irc | Drives any gradient program (`qccodec[geometric]`) |
-| [`sella`](https://qccodec.docs.afh.org/programs/sella/) | optimization, transition_state, irc | Drives any gradient program; optional Hessian program (`qccodec[sella]`) |
-| [`orca`](https://qccodec.docs.afh.org/programs/orca/) | energy, gradient, hessian, optimization, transition_state | |
-| [`psi4`](https://qccodec.docs.afh.org/programs/psi4/) | energy, gradient, hessian, optimization, transition_state | Any Psi4 method; point charges for QM/MM |
-| [`terachem`](https://qccodec.docs.afh.org/programs/terachem/) | energy, gradient, hessian, optimization | GPU quantum chemistry |
-| [`terachem-fe`, `terachem-pbs`](https://qccodec.docs.afh.org/programs/terachem-servers/) | energy, gradient | TeraChem servers through tcpb (`qccodec[tcpb]`) |
-| [`xtb`](https://qccodec.docs.afh.org/programs/xtb/) | energy, gradient, hessian, optimization | GFN0/1/2-xTB, GFN-FF, g-xTB; point charges for QM/MM |
-| [`tblite`](https://qccodec.docs.afh.org/programs/tblite/) | energy, gradient | GFN1/GFN2/IPEA1-xTB as a Python library |
-| [`aimnet2`](https://qccodec.docs.afh.org/programs/aimnet2/) | energy, gradient, hessian | AIMNet2 machine-learned potentials |
-| [`fairchem`](https://qccodec.docs.afh.org/programs/fairchem/) | energy, gradient, hessian | UMA and eSEN (gated weights) |
-| [`mace`](https://qccodec.docs.afh.org/programs/mace/) | energy, gradient, hessian | MACE-OFF, MACE-MP, MACE-OMOL, custom models |
-| [`orb`](https://qccodec.docs.afh.org/programs/orb/) | energy, gradient | Orb v3 and OrbMol |
-| [`torchani`](https://qccodec.docs.afh.org/programs/torchani/) | energy, gradient, hessian | ANI-2x, ANI-1ccx, ... |
+| [`crest`](https://qccodec.docs.afh.org/latest/programs/crest/) | energy, gradient, hessian, optimization, conformer_search | GFN-xTB and GFN-FF built in |
+| [`dftbplus`](https://qccodec.docs.afh.org/latest/programs/dftbplus/) | energy, gradient, hessian, optimization | DFTB3, SCC-DFTB, DFTB, and xTB; parameter-set settings from qcref |
+| [`geometric`](https://qccodec.docs.afh.org/latest/programs/geometric/) | optimization, transition_state, irc | Drives any gradient program (`qccodec[geometric]`) |
+| [`sella`](https://qccodec.docs.afh.org/latest/programs/sella/) | optimization, transition_state, irc | Drives any gradient program; optional Hessian program (`qccodec[sella]`) |
+| [`orca`](https://qccodec.docs.afh.org/latest/programs/orca/) | energy, gradient, hessian, optimization, transition_state | |
+| [`psi4`](https://qccodec.docs.afh.org/latest/programs/psi4/) | energy, gradient, hessian, optimization, transition_state | Any Psi4 method; point charges for QM/MM |
+| [`terachem`](https://qccodec.docs.afh.org/latest/programs/terachem/) | energy, gradient, hessian, optimization | GPU quantum chemistry |
+| [`terachem-fe`, `terachem-pbs`](https://qccodec.docs.afh.org/latest/programs/terachem-servers/) | energy, gradient | TeraChem servers through tcpb (`qccodec[tcpb]`) |
+| [`xtb`](https://qccodec.docs.afh.org/latest/programs/xtb/) | energy, gradient, hessian, optimization | GFN0/1/2-xTB, GFN-FF, g-xTB; point charges for QM/MM |
+| [`tblite`](https://qccodec.docs.afh.org/latest/programs/tblite/) | energy, gradient | GFN1/GFN2/IPEA1-xTB as a Python library |
+| [`aimnet2`](https://qccodec.docs.afh.org/latest/programs/aimnet2/) | energy, gradient, hessian | AIMNet2 machine-learned potentials |
+| [`fairchem`](https://qccodec.docs.afh.org/latest/programs/fairchem/) | energy, gradient, hessian | UMA and eSEN (gated weights) |
+| [`mace`](https://qccodec.docs.afh.org/latest/programs/mace/) | energy, gradient, hessian | MACE-OFF, MACE-MP, MACE-OMOL, custom models |
+| [`orb`](https://qccodec.docs.afh.org/latest/programs/orb/) | energy, gradient | Orb v3 and OrbMol |
+| [`torchani`](https://qccodec.docs.afh.org/latest/programs/torchani/) | energy, gradient, hessian | ANI-2x, ANI-1ccx, ... |
 
 The last six are Python libraries, which qccompute runs in a worker process of the same Python environment: install the library next to qccompute (for example `pip install tblite`) instead of putting a program on `PATH`. Run any of them under `geometric` or `sella` for optimizations and transition states.
 
-To support a new program, see [Writing a codec](https://qccodec.docs.afh.org/guides/writing-a-codec/) and the step-by-step walkthrough in [CONTRIBUTING.md](https://github.com/atomsforhumanity/qccodec/blob/master/CONTRIBUTING.md).
+To support a new program, see [Writing a codec](https://qccodec.docs.afh.org/latest/guides/writing-a-codec/) and the step-by-step walkthrough in [CONTRIBUTING.md](https://github.com/atomsforhumanity/qccodec/blob/master/CONTRIBUTING.md).
 
 ## Contributing
 
@@ -100,4 +100,4 @@ If there's data you'd like parsed from output files or a program you'd like supp
 
 ## Optional dependencies
 
-Optional integrations install with `qccodec[geometric]`, `qccodec[sella]`, or `qccodec[tcpb]`. To run any program from ASE-based tools, see [ASE workflows](https://qccodec.docs.afh.org/guides/ase/). The tblite and machine-learned-potential codecs need their own libraries, installed separately (several of them, such as `mace-torch` and `fairchem-core`, cannot share an environment). Every library is imported only when a calculation is invoked.
+Optional integrations install with `qccodec[geometric]`, `qccodec[sella]`, or `qccodec[tcpb]`. To run any program from ASE-based tools, see [ASE workflows](https://qccodec.docs.afh.org/latest/guides/ase/). The tblite and machine-learned-potential codecs need their own libraries, installed separately (several of them, such as `mace-torch` and `fairchem-core`, cannot share an environment). Every library is imported only when a calculation is invoked.
