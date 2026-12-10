@@ -68,14 +68,14 @@ from qccodec import encode
 
 native = encode(
     ProgramInput(
-        program="terachem",
+        program="orca",
         calctype="energy",
         structure=Structure.open("molecule.xyz"),
-        model={"method": "wb97xd3", "basis": "def2-svp"},
+        model={"method": "wB97X-D3BJ", "basis": "def2-TZVP"},
     )
 )
-native.command  # ("terachem", "tc.in")
-native.files    # {"tc.in": "...", "geometry.xyz": "..."}
+native.command  # ("orca", "orca.inp")
+native.files    # {"orca.inp": "! wB97X-D3BJ def2-TZVP ...", "geometry.xyz": "..."}
 ```
 
 `encode` returns a `SubprocessInput` (a command plus the files it needs) or a `PythonInput` (a callable plus its arguments).

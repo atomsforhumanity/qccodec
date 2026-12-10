@@ -1541,8 +1541,8 @@ with <code>python script.py</code>. They live in the repository's
 
 <span class="sd">- ``model.method`` and ``model.basis`` start the simple-input line, ``! method basis``.</span>
 <span class="sd">  Further simple-input words go in ``model.method`` after the method name, e.g.</span>
-<span class="sd">  "wB97X-D3 TightSCF" or "b3lyp D3BJ CPCM(water)". Leave ``basis`` out for composite</span>
-<span class="sd">  methods such as "r2scan-3c".</span>
+<span class="sd">  "wB97X-D3BJ TightSCF" or "wB97X-D3BJ RIJCOSX def2/J" (RIJCOSX speeds up hybrid</span>
+<span class="sd">  functionals). Leave ``basis`` out for composite methods such as "r2SCAN-3c".</span>
 <span class="sd">- The calculation type adds ``! Energy``, ``! EnGrad``, or ``! Freq``.</span>
 <span class="sd">- ``maxcore`` (MB per process) and ``pal`` (number of processes) become ``%maxcore``</span>
 <span class="sd">  and ``%pal nprocs ... end``.</span>
@@ -1574,7 +1574,7 @@ with <code>python script.py</code>. They live in the repository's
     <span class="n">calctype</span><span class="o">=</span><span class="n">calctype</span><span class="p">,</span>
     <span class="n">structure</span><span class="o">=</span><span class="n">structure</span><span class="p">,</span>
     <span class="c1"># Simple-input words after the method; CPCM(water) is implicit solvent.</span>
-    <span class="n">model</span><span class="o">=</span><span class="n">Model</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">"wB97X-D3 TightSCF CPCM(water)"</span><span class="p">,</span> <span class="n">basis</span><span class="o">=</span><span class="s2">"def2-SVP"</span><span class="p">),</span>
+    <span class="n">model</span><span class="o">=</span><span class="n">Model</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">"wB97X-D3BJ TightSCF CPCM(water)"</span><span class="p">,</span> <span class="n">basis</span><span class="o">=</span><span class="s2">"def2-TZVP"</span><span class="p">),</span>
     <span class="c1"># e.g. Model(method="r2SCAN-3c") with no basis, or "uks" for open shells</span>
     <span class="n">keywords</span><span class="o">=</span><span class="p">{</span>
         <span class="s2">"maxcore"</span><span class="p">:</span> <span class="mi">1000</span><span class="p">,</span>  <span class="c1"># memory per process, MB</span>
@@ -1649,7 +1649,7 @@ with <code>python script.py</code>. They live in the repository's
     <span class="n">structure</span><span class="o">=</span><span class="n">structure</span><span class="p">,</span>
     <span class="c1"># Simple-input words after the method: convergence preset, solvent, ...</span>
     <span class="n">model</span><span class="o">=</span><span class="n">Model</span><span class="p">(</span>
-        <span class="n">method</span><span class="o">=</span><span class="s2">"wB97X-D3 TightOpt"</span><span class="p">,</span> <span class="n">basis</span><span class="o">=</span><span class="s2">"def2-SVP"</span>
+        <span class="n">method</span><span class="o">=</span><span class="s2">"wB97X-D3BJ TightOpt"</span><span class="p">,</span> <span class="n">basis</span><span class="o">=</span><span class="s2">"def2-TZVP"</span>
     <span class="p">),</span>  <span class="c1"># add "CPCM(water)" for solvent</span>
     <span class="n">keywords</span><span class="o">=</span><span class="p">{</span>
         <span class="s2">"maxcore"</span><span class="p">:</span> <span class="mi">1000</span><span class="p">,</span>  <span class="c1"># memory per process, MB</span>
@@ -1711,7 +1711,7 @@ with <code>python script.py</code>. They live in the repository's
     <span class="n">program</span><span class="o">=</span><span class="s2">"orca"</span><span class="p">,</span>
     <span class="n">calctype</span><span class="o">=</span><span class="n">CalcType</span><span class="o">.</span><span class="n">transition_state</span><span class="p">,</span>
     <span class="n">structure</span><span class="o">=</span><span class="n">structure</span><span class="p">,</span>
-    <span class="n">model</span><span class="o">=</span><span class="n">Model</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">"wB97X-D3"</span><span class="p">,</span> <span class="n">basis</span><span class="o">=</span><span class="s2">"def2-SVP"</span><span class="p">),</span>
+    <span class="n">model</span><span class="o">=</span><span class="n">Model</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">"wB97X-D3BJ"</span><span class="p">,</span> <span class="n">basis</span><span class="o">=</span><span class="s2">"def2-TZVP"</span><span class="p">),</span>
     <span class="n">keywords</span><span class="o">=</span><span class="p">{</span>
         <span class="s2">"maxcore"</span><span class="p">:</span> <span class="mi">1000</span><span class="p">,</span>  <span class="c1"># memory per process, MB</span>
         <span class="c1"># "pal": 4,  # parallel processes (needs OpenMPI)</span>

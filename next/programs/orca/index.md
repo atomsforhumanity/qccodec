@@ -44,8 +44,8 @@ How the codec talks to ORCA (manual: https://www.faccts.de/docs/orca/6.0/manual/
 
 - ``model.method`` and ``model.basis`` start the simple-input line, ``! method basis``.
   Further simple-input words go in ``model.method`` after the method name, e.g.
-  "wB97X-D3 TightSCF" or "b3lyp D3BJ CPCM(water)". Leave ``basis`` out for composite
-  methods such as "r2scan-3c".
+  "wB97X-D3BJ TightSCF" or "wB97X-D3BJ RIJCOSX def2/J" (RIJCOSX speeds up hybrid
+  functionals). Leave ``basis`` out for composite methods such as "r2SCAN-3c".
 - The calculation type adds ``! Energy``, ``! EnGrad``, or ``! Freq``.
 - ``maxcore`` (MB per process) and ``pal`` (number of processes) become ``%maxcore``
   and ``%pal nprocs ... end``.
@@ -77,7 +77,7 @@ prog_input = ProgramInput(
     calctype=calctype,
     structure=structure,
     # Simple-input words after the method; CPCM(water) is implicit solvent.
-    model=Model(method="wB97X-D3 TightSCF CPCM(water)", basis="def2-SVP"),
+    model=Model(method="wB97X-D3BJ TightSCF CPCM(water)", basis="def2-TZVP"),
     # e.g. Model(method="r2SCAN-3c") with no basis, or "uks" for open shells
     keywords={
         "maxcore": 1000,  # memory per process, MB
@@ -156,7 +156,7 @@ prog_input = ProgramInput(
     structure=structure,
     # Simple-input words after the method: convergence preset, solvent, ...
     model=Model(
-        method="wB97X-D3 TightOpt", basis="def2-SVP"
+        method="wB97X-D3BJ TightOpt", basis="def2-TZVP"
     ),  # add "CPCM(water)" for solvent
     keywords={
         "maxcore": 1000,  # memory per process, MB
@@ -222,7 +222,7 @@ prog_input = ProgramInput(
     program="orca",
     calctype=CalcType.transition_state,
     structure=structure,
-    model=Model(method="wB97X-D3", basis="def2-SVP"),
+    model=Model(method="wB97X-D3BJ", basis="def2-TZVP"),
     keywords={
         "maxcore": 1000,  # memory per process, MB
         # "pal": 4,  # parallel processes (needs OpenMPI)

@@ -6,7 +6,7 @@ The codec writes `job.json` and a driver script (`input.py`, from `_psi4_driver.
 
 Inputs map to Psi4 as follows:
 
-- `model.method` and `model.basis` form the method string, e.g. `"wb97x-d/def2-svp"` for `psi4.energy("wb97x-d/def2-svp")`. Leave `basis` empty for composite methods or to set `basis` in `keywords`.
+- `model.method` and `model.basis` form the method string, e.g. `"wb97x-d3bj/def2-tzvp"` for `psi4.energy("wb97x-d3bj/def2-tzvp")`. Leave `basis` empty for composite methods or to set `basis` in `keywords`. D3 dispersion (`-d3bj`, `-d3zero`) needs the `dftd3-python` package beside Psi4 (`conda install -c conda-forge dftd3-python`); without it Psi4 stops with "Program s-dftd3 ... cannot be found".
 - `keywords` go to `psi4.set_options` unchanged, so every Psi4 option and its module-scoped form (`"scf__maxiter"`) works as in Psi4's documentation. Two kinds of keyword are not Psi4 options and are routed instead:
 - Driver arguments go to `psi4.energy()`/`gradient()`/`frequency()`/ `optimize()`: `external_potentials` (point charges for QM/MM electrostatic embedding, `[[charge, [x, y, z]], ...]` in bohr), `dertype` (`0` or `"energy"` for derivatives by finite differences of energies, `1` or `"gradient"` for Hessians from finite differences of gradients), and `project_trans`/`project_rot` (whether frequency analysis removes translations and rotations; Psi4 decides by default).
 - `symmetry` is the molecule block's point group, e.g. `"c1"` to turn symmetry off. By default Psi4 detects whatever symmetry the input frame already has.
@@ -38,11 +38,12 @@ Each script runs as written. Copy it, delete the options you don't need, and run
 """Psi4 single point: energy, gradient, or Hessian.
 
 Requires: ``pip install qccompute[qccodec]`` and Psi4 on PATH, e.g.
-``conda install -c conda-forge psi4`` (add ``pyddx`` for ddX implicit solvent).
+``conda install -c conda-forge psi4 dftd3-python`` (dftd3-python for D3 dispersion,
+as in "wb97x-d3bj"; add ``pyddx`` for ddX implicit solvent).
 
 How the codec talks to Psi4 (https://psicode.org/psi4manual/master/):
 
-- ``model.method`` and ``model.basis`` become Psi4's method string, e.g. "wb97x-d/def2-svp".
+- ``model.method`` and ``model.basis`` become Psi4's method string, e.g. "wb97x-d3bj/def2-tzvp".
   Leave ``basis`` out for composite methods such as "mp2/cc-pv[dt]z".
 - ``keywords`` go to ``psi4.set_options`` unchanged, so use Psi4's option names.
   Module-scoped options are written "module__option", e.g. "scf__maxiter".
@@ -71,7 +72,7 @@ prog_input = ProgramInput(
     program="psi4",
     calctype=calctype,
     structure=structure,
-    model=Model(method="wb97x-d", basis="def2-svp"),  # e.g. "b3lyp-d3bj"/"def2-tzvp"
+    model=Model(method="wb97x-d3bj", basis="def2-tzvp"),  # wB97X with D3(BJ) dispersion
     keywords={
         # Any Psi4 option, exactly as in Psi4's documentation:
         # "scf_type": "pk",  # exact integrals instead of density fitting
@@ -127,7 +128,8 @@ print("Psi4 variables:", sorted(results.extras["psi4_variables"])[:5], "...")
 """Psi4 geometry optimization with its built-in optimizer, optking.
 
 Requires: ``pip install qccompute[qccodec]`` and Psi4 on PATH, e.g.
-``conda install -c conda-forge psi4``.
+``conda install -c conda-forge psi4 dftd3-python`` (dftd3-python for D3 dispersion,
+as in "wb97x-d3bj").
 
 Notes for Psi4 optimizations:
 
@@ -158,7 +160,7 @@ prog_input = ProgramInput(
     program="psi4",
     calctype=CalcType.optimization,
     structure=structure,
-    model=Model(method="wb97x-d", basis="def2-svp"),
+    model=Model(method="wb97x-d3bj", basis="def2-tzvp"),
     keywords={
         # optking settings:
         "g_convergence": "gau",  # or "qchem", "gau_tight", "gau_verytight", ...
@@ -193,7 +195,8 @@ print("Final structure (bohr):\n", results.final_structure.geometry)
 """Psi4 transition-state search with optking.
 
 Requires: ``pip install qccompute[qccodec]`` and Psi4 on PATH, e.g.
-``conda install -c conda-forge psi4``.
+``conda install -c conda-forge psi4 dftd3-python`` (dftd3-python for D3 dispersion,
+as in "wb97x-d3bj").
 
 Notes for Psi4 transition-state searches:
 
@@ -229,7 +232,7 @@ prog_input = ProgramInput(
     program="psi4",
     calctype=CalcType.transition_state,
     structure=structure,
-    model=Model(method="wb97x-d", basis="def2-svp"),
+    model=Model(method="wb97x-d3bj", basis="def2-tzvp"),
     keywords={
         "geom_maxiter": 50,
         # "full_hess_every": 3,  # recompute the exact Hessian every 3 steps

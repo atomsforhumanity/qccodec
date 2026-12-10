@@ -1448,9 +1448,11 @@ Psi4. The script calls the Psi4 driver for the calculation type and writes
 <code>results.json</code>; stdout carries Psi4's normal output.</p>
 <p>Inputs map to Psi4 as follows:</p>
 <ul>
-<li><code>model.method</code> and <code>model.basis</code> form the method string, e.g. <code>"wb97x-d/def2-svp"</code>
-  for <code>psi4.energy("wb97x-d/def2-svp")</code>. Leave <code>basis</code> empty for composite methods or to
-  set <code>basis</code> in <code>keywords</code>.</li>
+<li><code>model.method</code> and <code>model.basis</code> form the method string, e.g. <code>"wb97x-d3bj/def2-tzvp"</code>
+  for <code>psi4.energy("wb97x-d3bj/def2-tzvp")</code>. Leave <code>basis</code> empty for composite methods or to
+  set <code>basis</code> in <code>keywords</code>. D3 dispersion (<code>-d3bj</code>, <code>-d3zero</code>) needs the
+  <code>dftd3-python</code> package beside Psi4 (<code>conda install -c conda-forge dftd3-python</code>);
+  without it Psi4 stops with "Program s-dftd3 ... cannot be found".</li>
 <li>
 <p><code>keywords</code> go to <code>psi4.set_options</code> unchanged, so every Psi4 option and its
   module-scoped form (<code>"scf__maxiter"</code>) works as in Psi4's documentation. Two
@@ -1568,11 +1570,12 @@ with <code>python script.py</code>. They live in the repository's
 <div class="language-python highlight"><pre><span></span><code><span class="sd">"""Psi4 single point: energy, gradient, or Hessian.</span>
 
 <span class="sd">Requires: ``pip install qccompute[qccodec]`` and Psi4 on PATH, e.g.</span>
-<span class="sd">``conda install -c conda-forge psi4`` (add ``pyddx`` for ddX implicit solvent).</span>
+<span class="sd">``conda install -c conda-forge psi4 dftd3-python`` (dftd3-python for D3 dispersion,</span>
+<span class="sd">as in "wb97x-d3bj"; add ``pyddx`` for ddX implicit solvent).</span>
 
 <span class="sd">How the codec talks to Psi4 (https://psicode.org/psi4manual/master/):</span>
 
-<span class="sd">- ``model.method`` and ``model.basis`` become Psi4's method string, e.g. "wb97x-d/def2-svp".</span>
+<span class="sd">- ``model.method`` and ``model.basis`` become Psi4's method string, e.g. "wb97x-d3bj/def2-tzvp".</span>
 <span class="sd">  Leave ``basis`` out for composite methods such as "mp2/cc-pv[dt]z".</span>
 <span class="sd">- ``keywords`` go to ``psi4.set_options`` unchanged, so use Psi4's option names.</span>
 <span class="sd">  Module-scoped options are written "module__option", e.g. "scf__maxiter".</span>
@@ -1601,7 +1604,7 @@ with <code>python script.py</code>. They live in the repository's
     <span class="n">program</span><span class="o">=</span><span class="s2">"psi4"</span><span class="p">,</span>
     <span class="n">calctype</span><span class="o">=</span><span class="n">calctype</span><span class="p">,</span>
     <span class="n">structure</span><span class="o">=</span><span class="n">structure</span><span class="p">,</span>
-    <span class="n">model</span><span class="o">=</span><span class="n">Model</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">"wb97x-d"</span><span class="p">,</span> <span class="n">basis</span><span class="o">=</span><span class="s2">"def2-svp"</span><span class="p">),</span>  <span class="c1"># e.g. "b3lyp-d3bj"/"def2-tzvp"</span>
+    <span class="n">model</span><span class="o">=</span><span class="n">Model</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">"wb97x-d3bj"</span><span class="p">,</span> <span class="n">basis</span><span class="o">=</span><span class="s2">"def2-tzvp"</span><span class="p">),</span>  <span class="c1"># wB97X with D3(BJ) dispersion</span>
     <span class="n">keywords</span><span class="o">=</span><span class="p">{</span>
         <span class="c1"># Any Psi4 option, exactly as in Psi4's documentation:</span>
         <span class="c1"># "scf_type": "pk",  # exact integrals instead of density fitting</span>
@@ -1653,7 +1656,8 @@ with <code>python script.py</code>. They live in the repository's
 <div class="language-python highlight"><pre><span></span><code><span class="sd">"""Psi4 geometry optimization with its built-in optimizer, optking.</span>
 
 <span class="sd">Requires: ``pip install qccompute[qccodec]`` and Psi4 on PATH, e.g.</span>
-<span class="sd">``conda install -c conda-forge psi4``.</span>
+<span class="sd">``conda install -c conda-forge psi4 dftd3-python`` (dftd3-python for D3 dispersion,</span>
+<span class="sd">as in "wb97x-d3bj").</span>
 
 <span class="sd">Notes for Psi4 optimizations:</span>
 
@@ -1684,7 +1688,7 @@ with <code>python script.py</code>. They live in the repository's
     <span class="n">program</span><span class="o">=</span><span class="s2">"psi4"</span><span class="p">,</span>
     <span class="n">calctype</span><span class="o">=</span><span class="n">CalcType</span><span class="o">.</span><span class="n">optimization</span><span class="p">,</span>
     <span class="n">structure</span><span class="o">=</span><span class="n">structure</span><span class="p">,</span>
-    <span class="n">model</span><span class="o">=</span><span class="n">Model</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">"wb97x-d"</span><span class="p">,</span> <span class="n">basis</span><span class="o">=</span><span class="s2">"def2-svp"</span><span class="p">),</span>
+    <span class="n">model</span><span class="o">=</span><span class="n">Model</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">"wb97x-d3bj"</span><span class="p">,</span> <span class="n">basis</span><span class="o">=</span><span class="s2">"def2-tzvp"</span><span class="p">),</span>
     <span class="n">keywords</span><span class="o">=</span><span class="p">{</span>
         <span class="c1"># optking settings:</span>
         <span class="s2">"g_convergence"</span><span class="p">:</span> <span class="s2">"gau"</span><span class="p">,</span>  <span class="c1"># or "qchem", "gau_tight", "gau_verytight", ...</span>
@@ -1715,7 +1719,8 @@ with <code>python script.py</code>. They live in the repository's
 <div class="language-python highlight"><pre><span></span><code><span class="sd">"""Psi4 transition-state search with optking.</span>
 
 <span class="sd">Requires: ``pip install qccompute[qccodec]`` and Psi4 on PATH, e.g.</span>
-<span class="sd">``conda install -c conda-forge psi4``.</span>
+<span class="sd">``conda install -c conda-forge psi4 dftd3-python`` (dftd3-python for D3 dispersion,</span>
+<span class="sd">as in "wb97x-d3bj").</span>
 
 <span class="sd">Notes for Psi4 transition-state searches:</span>
 
@@ -1751,7 +1756,7 @@ with <code>python script.py</code>. They live in the repository's
     <span class="n">program</span><span class="o">=</span><span class="s2">"psi4"</span><span class="p">,</span>
     <span class="n">calctype</span><span class="o">=</span><span class="n">CalcType</span><span class="o">.</span><span class="n">transition_state</span><span class="p">,</span>
     <span class="n">structure</span><span class="o">=</span><span class="n">structure</span><span class="p">,</span>
-    <span class="n">model</span><span class="o">=</span><span class="n">Model</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">"wb97x-d"</span><span class="p">,</span> <span class="n">basis</span><span class="o">=</span><span class="s2">"def2-svp"</span><span class="p">),</span>
+    <span class="n">model</span><span class="o">=</span><span class="n">Model</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">"wb97x-d3bj"</span><span class="p">,</span> <span class="n">basis</span><span class="o">=</span><span class="s2">"def2-tzvp"</span><span class="p">),</span>
     <span class="n">keywords</span><span class="o">=</span><span class="p">{</span>
         <span class="s2">"geom_maxiter"</span><span class="p">:</span> <span class="mi">50</span><span class="p">,</span>
         <span class="c1"># "full_hess_every": 3,  # recompute the exact Hessian every 3 steps</span>

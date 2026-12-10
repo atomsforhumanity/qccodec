@@ -85,7 +85,7 @@ gradient_program = ProgramSpec(
 # gradient_program = ProgramSpec(
 #     program="psi4",
 #     calctype=CalcType.gradient,
-#     model=Model(method="wb97x-d", basis="def2-svp"),
+#     model=Model(method="wb97x-d3bj", basis="def2-tzvp"),
 #     keywords={
 #         "external_potentials": [[-0.2, [0.0, 0.0, 8.0]], [0.2, [2.0, 2.0, 9.0]]],
 #     },
@@ -96,7 +96,7 @@ gradient_program = ProgramSpec(
 # gradient_program = ProgramSpec(
 #     program="terachem",
 #     calctype=CalcType.gradient,
-#     model=Model(method="wb97xd3", basis="def2-svp"),
+#     model=Model(method="wb97xd3", basis="def2-svp"),  # TeraChem: no wB97X-D3BJ
 #     keywords={"dftd": "d3"},
 # )
 
@@ -202,7 +202,7 @@ gradient_program = ProgramSpec(
 # gradient_program = ProgramSpec(
 #     program="psi4",
 #     calctype=CalcType.gradient,
-#     model=Model(method="wb97x-d", basis="def2-svp"),
+#     model=Model(method="wb97x-d3bj", basis="def2-tzvp"),
 #     cmdline_args=["-n", "1", "--memory", "2GB"],
 # )
 

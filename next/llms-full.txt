@@ -29,7 +29,7 @@ prog_input = ProgramInput(
         symbols=["O", "H", "H"],
         geometry=[[0.0, 0.0, 0.0], [0.524, 1.687, 0.48], [1.146, -0.45, -1.354]],
     ),
-    model=Model(method="wb97x-d", basis="def2-svp"),
+    model=Model(method="wb97x-d3bj", basis="def2-tzvp"),
     keywords={"d_convergence": 1e-8},  # Psi4's own option names
 )
 output = compute(prog_input)
@@ -948,7 +948,7 @@ gradient_program = ProgramSpec(
 # gradient_program = ProgramSpec(
 #     program="psi4",
 #     calctype=CalcType.gradient,
-#     model=Model(method="wb97x-d", basis="def2-svp"),
+#     model=Model(method="wb97x-d3bj", basis="def2-tzvp"),
 #     keywords={
 #         "external_potentials": [[-0.2, [0.0, 0.0, 8.0]], [0.2, [2.0, 2.0, 9.0]]],
 #     },
@@ -959,7 +959,7 @@ gradient_program = ProgramSpec(
 # gradient_program = ProgramSpec(
 #     program="terachem",
 #     calctype=CalcType.gradient,
-#     model=Model(method="wb97xd3", basis="def2-svp"),
+#     model=Model(method="wb97xd3", basis="def2-svp"),  # TeraChem: no wB97X-D3BJ
 #     keywords={"dftd": "d3"},
 # )
 
@@ -1065,7 +1065,7 @@ gradient_program = ProgramSpec(
 # gradient_program = ProgramSpec(
 #     program="psi4",
 #     calctype=CalcType.gradient,
-#     model=Model(method="wb97x-d", basis="def2-svp"),
+#     model=Model(method="wb97x-d3bj", basis="def2-tzvp"),
 #     cmdline_args=["-n", "1", "--memory", "2GB"],
 # )
 
@@ -1750,8 +1750,8 @@ How the codec talks to ORCA (manual: https://www.faccts.de/docs/orca/6.0/manual/
 
 - ``model.method`` and ``model.basis`` start the simple-input line, ``! method basis``.
   Further simple-input words go in ``model.method`` after the method name, e.g.
-  "wB97X-D3 TightSCF" or "b3lyp D3BJ CPCM(water)". Leave ``basis`` out for composite
-  methods such as "r2scan-3c".
+  "wB97X-D3BJ TightSCF" or "wB97X-D3BJ RIJCOSX def2/J" (RIJCOSX speeds up hybrid
+  functionals). Leave ``basis`` out for composite methods such as "r2SCAN-3c".
 - The calculation type adds ``! Energy``, ``! EnGrad``, or ``! Freq``.
 - ``maxcore`` (MB per process) and ``pal`` (number of processes) become ``%maxcore``
   and ``%pal nprocs ... end``.
@@ -1783,7 +1783,7 @@ prog_input = ProgramInput(
     calctype=calctype,
     structure=structure,
     # Simple-input words after the method; CPCM(water) is implicit solvent.
-    model=Model(method="wB97X-D3 TightSCF CPCM(water)", basis="def2-SVP"),
+    model=Model(method="wB97X-D3BJ TightSCF CPCM(water)", basis="def2-TZVP"),
     # e.g. Model(method="r2SCAN-3c") with no basis, or "uks" for open shells
     keywords={
         "maxcore": 1000,  # memory per process, MB
@@ -1862,7 +1862,7 @@ prog_input = ProgramInput(
     structure=structure,
     # Simple-input words after the method: convergence preset, solvent, ...
     model=Model(
-        method="wB97X-D3 TightOpt", basis="def2-SVP"
+        method="wB97X-D3BJ TightOpt", basis="def2-TZVP"
     ),  # add "CPCM(water)" for solvent
     keywords={
         "maxcore": 1000,  # memory per process, MB
@@ -1928,7 +1928,7 @@ prog_input = ProgramInput(
     program="orca",
     calctype=CalcType.transition_state,
     structure=structure,
-    model=Model(method="wB97X-D3", basis="def2-SVP"),
+    model=Model(method="wB97X-D3BJ", basis="def2-TZVP"),
     keywords={
         "maxcore": 1000,  # memory per process, MB
         # "pal": 4,  # parallel processes (needs OpenMPI)
@@ -1956,7 +1956,7 @@ The codec writes `job.json` and a driver script (`input.py`, from `_psi4_driver.
 
 Inputs map to Psi4 as follows:
 
-- `model.method` and `model.basis` form the method string, e.g. `"wb97x-d/def2-svp"` for `psi4.energy("wb97x-d/def2-svp")`. Leave `basis` empty for composite methods or to set `basis` in `keywords`.
+- `model.method` and `model.basis` form the method string, e.g. `"wb97x-d3bj/def2-tzvp"` for `psi4.energy("wb97x-d3bj/def2-tzvp")`. Leave `basis` empty for composite methods or to set `basis` in `keywords`. D3 dispersion (`-d3bj`, `-d3zero`) needs the `dftd3-python` package beside Psi4 (`conda install -c conda-forge dftd3-python`); without it Psi4 stops with "Program s-dftd3 ... cannot be found".
 - `keywords` go to `psi4.set_options` unchanged, so every Psi4 option and its module-scoped form (`"scf__maxiter"`) works as in Psi4's documentation. Two kinds of keyword are not Psi4 options and are routed instead:
 - Driver arguments go to `psi4.energy()`/`gradient()`/`frequency()`/ `optimize()`: `external_potentials` (point charges for QM/MM electrostatic embedding, `[[charge, [x, y, z]], ...]` in bohr), `dertype` (`0` or `"energy"` for derivatives by finite differences of energies, `1` or `"gradient"` for Hessians from finite differences of gradients), and `project_trans`/`project_rot` (whether frequency analysis removes translations and rotations; Psi4 decides by default).
 - `symmetry` is the molecule block's point group, e.g. `"c1"` to turn symmetry off. By default Psi4 detects whatever symmetry the input frame already has.
@@ -1988,11 +1988,12 @@ Each script runs as written. Copy it, delete the options you don't need, and run
 """Psi4 single point: energy, gradient, or Hessian.
 
 Requires: ``pip install qccompute[qccodec]`` and Psi4 on PATH, e.g.
-``conda install -c conda-forge psi4`` (add ``pyddx`` for ddX implicit solvent).
+``conda install -c conda-forge psi4 dftd3-python`` (dftd3-python for D3 dispersion,
+as in "wb97x-d3bj"; add ``pyddx`` for ddX implicit solvent).
 
 How the codec talks to Psi4 (https://psicode.org/psi4manual/master/):
 
-- ``model.method`` and ``model.basis`` become Psi4's method string, e.g. "wb97x-d/def2-svp".
+- ``model.method`` and ``model.basis`` become Psi4's method string, e.g. "wb97x-d3bj/def2-tzvp".
   Leave ``basis`` out for composite methods such as "mp2/cc-pv[dt]z".
 - ``keywords`` go to ``psi4.set_options`` unchanged, so use Psi4's option names.
   Module-scoped options are written "module__option", e.g. "scf__maxiter".
@@ -2021,7 +2022,7 @@ prog_input = ProgramInput(
     program="psi4",
     calctype=calctype,
     structure=structure,
-    model=Model(method="wb97x-d", basis="def2-svp"),  # e.g. "b3lyp-d3bj"/"def2-tzvp"
+    model=Model(method="wb97x-d3bj", basis="def2-tzvp"),  # wB97X with D3(BJ) dispersion
     keywords={
         # Any Psi4 option, exactly as in Psi4's documentation:
         # "scf_type": "pk",  # exact integrals instead of density fitting
@@ -2077,7 +2078,8 @@ print("Psi4 variables:", sorted(results.extras["psi4_variables"])[:5], "...")
 """Psi4 geometry optimization with its built-in optimizer, optking.
 
 Requires: ``pip install qccompute[qccodec]`` and Psi4 on PATH, e.g.
-``conda install -c conda-forge psi4``.
+``conda install -c conda-forge psi4 dftd3-python`` (dftd3-python for D3 dispersion,
+as in "wb97x-d3bj").
 
 Notes for Psi4 optimizations:
 
@@ -2108,7 +2110,7 @@ prog_input = ProgramInput(
     program="psi4",
     calctype=CalcType.optimization,
     structure=structure,
-    model=Model(method="wb97x-d", basis="def2-svp"),
+    model=Model(method="wb97x-d3bj", basis="def2-tzvp"),
     keywords={
         # optking settings:
         "g_convergence": "gau",  # or "qchem", "gau_tight", "gau_verytight", ...
@@ -2143,7 +2145,8 @@ print("Final structure (bohr):\n", results.final_structure.geometry)
 """Psi4 transition-state search with optking.
 
 Requires: ``pip install qccompute[qccodec]`` and Psi4 on PATH, e.g.
-``conda install -c conda-forge psi4``.
+``conda install -c conda-forge psi4 dftd3-python`` (dftd3-python for D3 dispersion,
+as in "wb97x-d3bj").
 
 Notes for Psi4 transition-state searches:
 
@@ -2179,7 +2182,7 @@ prog_input = ProgramInput(
     program="psi4",
     calctype=CalcType.transition_state,
     structure=structure,
-    model=Model(method="wb97x-d", basis="def2-svp"),
+    model=Model(method="wb97x-d3bj", basis="def2-tzvp"),
     keywords={
         "geom_maxiter": 50,
         # "full_hess_every": 3,  # recompute the exact Hessian every 3 steps
@@ -2619,7 +2622,9 @@ prog_input = ProgramInput(
     program="terachem-fe",
     calctype=calctype,
     structure=structure,
-    model=Model(method="wb97xd3", basis="def2-svp"),  # e.g. "b3lyp"/"6-31gss"
+    model=Model(
+        method="wb97xd3", basis="def2-svp"
+    ),  # wB97X-D3: TeraChem has no wB97X-D3BJ
     keywords={
         # tc.in options, as strings TeraChem understands:
         "purify": "no",
@@ -2702,7 +2707,9 @@ prog_input = ProgramInput(
     program="terachem-pbs",
     calctype=calctype,
     structure=structure,
-    model=Model(method="wb97xd3", basis="def2-svp"),  # e.g. "b3lyp"/"6-31gss"
+    model=Model(
+        method="wb97xd3", basis="def2-svp"
+    ),  # wB97X-D3: TeraChem has no wB97X-D3BJ
     keywords={
         # tc.in options, as strings TeraChem understands:
         "purify": "no",
@@ -2805,7 +2812,9 @@ prog_input = ProgramInput(
     program="terachem",
     calctype=calctype,
     structure=structure,
-    model=Model(method="wb97xd3", basis="def2-svp"),  # wB97X-D3; e.g. "b3lyp", "ub3lyp"
+    model=Model(
+        method="wb97xd3", basis="def2-svp"
+    ),  # wB97X-D3: TeraChem has no wB97X-D3BJ
     keywords={
         # Any tc.in keyword, exactly as in TeraChem's manual:
         "purify": "no",
@@ -2892,7 +2901,9 @@ prog_input = ProgramInput(
     program="terachem",
     calctype=CalcType.optimization,
     structure=structure,
-    model=Model(method="wb97xd3", basis="def2-svp"),
+    model=Model(
+        method="wb97xd3", basis="def2-svp"
+    ),  # wB97X-D3: TeraChem has no wB97X-D3BJ
     keywords={
         "purify": "no",
         "new_minimizer": "yes",  # required
@@ -3521,14 +3532,14 @@ from qccodec import encode
 
 native = encode(
     ProgramInput(
-        program="terachem",
+        program="orca",
         calctype="energy",
         structure=Structure.open("molecule.xyz"),
-        model={"method": "wb97xd3", "basis": "def2-svp"},
+        model={"method": "wB97X-D3BJ", "basis": "def2-TZVP"},
     )
 )
-native.command  # ("terachem", "tc.in")
-native.files    # {"tc.in": "...", "geometry.xyz": "..."}
+native.command  # ("orca", "orca.inp")
+native.files    # {"orca.inp": "! wB97X-D3BJ def2-TZVP ...", "geometry.xyz": "..."}
 ```
 
 `encode` returns a `SubprocessInput` (a command plus the files it needs) or a `PythonInput` (a callable plus its arguments).

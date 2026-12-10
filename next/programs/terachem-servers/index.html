@@ -1521,7 +1521,9 @@ with <code>python script.py</code>. They live in the repository's
     <span class="n">program</span><span class="o">=</span><span class="s2">"terachem-fe"</span><span class="p">,</span>
     <span class="n">calctype</span><span class="o">=</span><span class="n">calctype</span><span class="p">,</span>
     <span class="n">structure</span><span class="o">=</span><span class="n">structure</span><span class="p">,</span>
-    <span class="n">model</span><span class="o">=</span><span class="n">Model</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">"wb97xd3"</span><span class="p">,</span> <span class="n">basis</span><span class="o">=</span><span class="s2">"def2-svp"</span><span class="p">),</span>  <span class="c1"># e.g. "b3lyp"/"6-31gss"</span>
+    <span class="n">model</span><span class="o">=</span><span class="n">Model</span><span class="p">(</span>
+        <span class="n">method</span><span class="o">=</span><span class="s2">"wb97xd3"</span><span class="p">,</span> <span class="n">basis</span><span class="o">=</span><span class="s2">"def2-svp"</span>
+    <span class="p">),</span>  <span class="c1"># wB97X-D3: TeraChem has no wB97X-D3BJ</span>
     <span class="n">keywords</span><span class="o">=</span><span class="p">{</span>
         <span class="c1"># tc.in options, as strings TeraChem understands:</span>
         <span class="s2">"purify"</span><span class="p">:</span> <span class="s2">"no"</span><span class="p">,</span>
@@ -1600,7 +1602,9 @@ with <code>python script.py</code>. They live in the repository's
     <span class="n">program</span><span class="o">=</span><span class="s2">"terachem-pbs"</span><span class="p">,</span>
     <span class="n">calctype</span><span class="o">=</span><span class="n">calctype</span><span class="p">,</span>
     <span class="n">structure</span><span class="o">=</span><span class="n">structure</span><span class="p">,</span>
-    <span class="n">model</span><span class="o">=</span><span class="n">Model</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">"wb97xd3"</span><span class="p">,</span> <span class="n">basis</span><span class="o">=</span><span class="s2">"def2-svp"</span><span class="p">),</span>  <span class="c1"># e.g. "b3lyp"/"6-31gss"</span>
+    <span class="n">model</span><span class="o">=</span><span class="n">Model</span><span class="p">(</span>
+        <span class="n">method</span><span class="o">=</span><span class="s2">"wb97xd3"</span><span class="p">,</span> <span class="n">basis</span><span class="o">=</span><span class="s2">"def2-svp"</span>
+    <span class="p">),</span>  <span class="c1"># wB97X-D3: TeraChem has no wB97X-D3BJ</span>
     <span class="n">keywords</span><span class="o">=</span><span class="p">{</span>
         <span class="c1"># tc.in options, as strings TeraChem understands:</span>
         <span class="s2">"purify"</span><span class="p">:</span> <span class="s2">"no"</span><span class="p">,</span>

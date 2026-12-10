@@ -1474,14 +1474,14 @@ checking what a program will receive or running it yourself:</p>
 
 <span class="n">native</span> <span class="o">=</span> <span class="n">encode</span><span class="p">(</span>
     <span class="n">ProgramInput</span><span class="p">(</span>
-        <span class="n">program</span><span class="o">=</span><span class="s2">"terachem"</span><span class="p">,</span>
+        <span class="n">program</span><span class="o">=</span><span class="s2">"orca"</span><span class="p">,</span>
         <span class="n">calctype</span><span class="o">=</span><span class="s2">"energy"</span><span class="p">,</span>
         <span class="n">structure</span><span class="o">=</span><span class="n">Structure</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"molecule.xyz"</span><span class="p">),</span>
-        <span class="n">model</span><span class="o">=</span><span class="p">{</span><span class="s2">"method"</span><span class="p">:</span> <span class="s2">"wb97xd3"</span><span class="p">,</span> <span class="s2">"basis"</span><span class="p">:</span> <span class="s2">"def2-svp"</span><span class="p">},</span>
+        <span class="n">model</span><span class="o">=</span><span class="p">{</span><span class="s2">"method"</span><span class="p">:</span> <span class="s2">"wB97X-D3BJ"</span><span class="p">,</span> <span class="s2">"basis"</span><span class="p">:</span> <span class="s2">"def2-TZVP"</span><span class="p">},</span>
     <span class="p">)</span>
 <span class="p">)</span>
-<span class="n">native</span><span class="o">.</span><span class="n">command</span>  <span class="c1"># ("terachem", "tc.in")</span>
-<span class="n">native</span><span class="o">.</span><span class="n">files</span>    <span class="c1"># {"tc.in": "...", "geometry.xyz": "..."}</span>
+<span class="n">native</span><span class="o">.</span><span class="n">command</span>  <span class="c1"># ("orca", "orca.inp")</span>
+<span class="n">native</span><span class="o">.</span><span class="n">files</span>    <span class="c1"># {"orca.inp": "! wB97X-D3BJ def2-TZVP ...", "geometry.xyz": "..."}</span>
 </code></pre></div>
 <p><code>encode</code> returns a <code>SubprocessInput</code> (a command plus the files it needs) or a
 <code>PythonInput</code> (a callable plus its arguments).</p>

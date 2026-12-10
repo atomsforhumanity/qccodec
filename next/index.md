@@ -25,7 +25,7 @@ prog_input = ProgramInput(
         symbols=["O", "H", "H"],
         geometry=[[0.0, 0.0, 0.0], [0.524, 1.687, 0.48], [1.146, -0.45, -1.354]],
     ),
-    model=Model(method="wb97x-d", basis="def2-svp"),
+    model=Model(method="wb97x-d3bj", basis="def2-tzvp"),
     keywords={"d_convergence": 1e-8},  # Psi4's own option names
 )
 output = compute(prog_input)
