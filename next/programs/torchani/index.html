@@ -1,4 +1,6 @@
 
+
+
 <!doctype html>
 <html lang="en" class="no-js">
   <head>
@@ -6,13 +8,18 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Program-specific encoders and parsers for quantum chemistry programs, with copy-and-paste examples.">
-      
       
         <meta name="author" content="Colton Hicks">
       
       
         <link rel="canonical" href="https://qccodec.docs.afh.org/next/programs/torchani/">
+      
+      
+      
+        <link rel="describedby" href="../../llms.txt">
+        
+          <link rel="alternate" type="text/markdown" href="./index.md">
+        
       
       
         <link rel="prev" href="../orb/">
@@ -25,7 +32,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="zensical-0.1.6">
     
     
       
@@ -33,10 +40,16 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/classic/main.616b03a6.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/classic/palette.813d4b3f.min.css">
+      
       
       
 
@@ -50,14 +63,12 @@
         
         
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,500,500i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
         <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
       
     
     
-      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
-    
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
 
@@ -78,34 +89,29 @@
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
     <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
-    <label class="md-overlay" for="__drawer"></label>
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
     <div data-md-component="skip">
-      
-        
-        <a href="#torchani" class="md-skip">
-          Skip to content
-        </a>
-      
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
     </div>
     <div data-md-component="announce">
       
-        <aside class="md-banner">
-          <div class="md-banner__inner md-grid md-typeset">
-            
-              <button class="md-banner__button md-icon" aria-label="Don't show this again">
-                
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
-              </button>
-            
-            Pre-release documentation for the next version (alpha). The stable docs are at the
-    <a href="https://qccodec.docs.afh.org/">site root</a>.
-          </div>
-          
-            <script>var el=document.querySelector("[data-md-component=announce]");if(el){var content=el.querySelector(".md-typeset");__md_hash(content.innerHTML)===__md_get("__announce")&&(el.hidden=!0)}</script>
-          
-        </aside>
-      
     </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+          <aside class="md-banner md-banner--warning">
+            <div class="md-banner__inner md-grid md-typeset">
+              
+  These docs are for a version other than the latest release.
+  <a href="../../.."><strong>Go to the latest release's docs.</strong></a>
+
+            </div>
+            <script>var el=document.querySelector("[data-md-component=outdated]"),base=new URL("../..",location),outdated=__md_get("__outdated",sessionStorage,base);!0===outdated&&el&&(el.hidden=!1)</script>
+          </aside>
+        
+      </div>
     
     
       
@@ -121,6 +127,7 @@
     <label class="md-header__button md-icon" for="__drawer">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
     </label>
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
@@ -175,56 +182,28 @@
         <label class="md-header__button md-icon" for="__search">
           
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+          <span class="md-visually-hidden">Search</span>
         </label>
-        <div class="md-search" data-md-component="search" role="dialog">
-  <label class="md-search__overlay" for="__search"></label>
-  <div class="md-search__inner" role="search">
-    <form class="md-search__form" name="search">
-      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
-      <label class="md-search__icon md-icon" for="__search">
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
-      </label>
-      <nav class="md-search__options" aria-label="Search">
-        
-        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
-          
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
-        </button>
-      </nav>
-      
-        <div class="md-search__suggest" data-md-component="search-suggest"></div>
-      
-    </form>
-    <div class="md-search__output">
-      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
-        <div class="md-search-result" data-md-component="search-result">
-          <div class="md-search-result__meta">
-            Initializing search
-          </div>
-          <ol class="md-search-result__list" role="presentation"></ol>
-        </div>
-      </div>
-    </div>
-  </div>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
 </div>
       
     
-    
-      <div class="md-header__source">
+    <div class="md-header__source">
+      
         <a href="https://github.com/atomsforhumanity/qccodec" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M202.1 328.7c0 20.9-10.9 55.1-36.7 55.1s-36.7-34.2-36.7-55.1 10.9-55.1 36.7-55.1 36.7 34.2 36.7 55.1M496 278.2c0 31.9-3.2 65.7-17.5 95-37.9 76.6-142.1 74.8-216.7 74.8-75.8 0-186.2 2.7-225.6-74.8-14.6-29-20.2-63.1-20.2-95 0-41.9 13.9-81.5 41.5-113.6-5.2-15.8-7.7-32.4-7.7-48.8 0-21.5 4.9-32.3 14.6-51.8 45.3 0 74.3 9 108.8 36 29-6.9 58.8-10 88.7-10 27 0 54.2 2.9 80.4 9.2 34-26.7 63-35.2 107.8-35.2 9.8 19.5 14.6 30.3 14.6 51.8 0 16.4-2.6 32.7-7.7 48.2 27.5 32.4 39 72.3 39 114.2m-64.3 50.5c0-43.9-26.7-82.6-73.5-82.6-18.9 0-37 3.4-56 6-14.9 2.3-29.8 3.2-45.1 3.2-15.2 0-30.1-.9-45.1-3.2-18.7-2.6-37-6-56-6-46.8 0-73.5 38.7-73.5 82.6 0 87.8 80.4 101.3 150.4 101.3h48.2c70.3 0 150.6-13.4 150.6-101.3m-82.6-55.1c-25.8 0-36.7 34.2-36.7 55.1s10.9 55.1 36.7 55.1 36.7-34.2 36.7-55.1-10.9-55.1-36.7-55.1"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M202.1 328.7c0 20.9-10.9 55.1-36.7 55.1s-36.7-34.2-36.7-55.1 10.9-55.1 36.7-55.1 36.7 34.2 36.7 55.1M496 278.2c0 31.9-3.2 65.7-17.5 95-37.9 76.6-142.1 74.8-216.7 74.8-75.8 0-186.2 2.7-225.6-74.8-14.6-29-20.2-63.1-20.2-95 0-41.9 13.9-81.5 41.5-113.6-5.2-15.8-7.7-32.4-7.7-48.8 0-21.5 4.9-32.3 14.6-51.8 45.3 0 74.3 9 108.8 36 29-6.9 58.8-10 88.7-10 27 0 54.2 2.9 80.4 9.2 34-26.7 63-35.2 107.8-35.2 9.8 19.5 14.6 30.3 14.6 51.8 0 16.4-2.6 32.7-7.7 48.2 27.5 32.4 39 72.3 39 114.2m-64.3 50.5c0-43.9-26.7-82.6-73.5-82.6-18.9 0-37 3.4-56 6-14.9 2.3-29.8 3.2-45.1 3.2-15.2 0-30.1-.9-45.1-3.2-18.7-2.6-37-6-56-6-46.8 0-73.5 38.7-73.5 82.6 0 87.8 80.4 101.3 150.4 101.3h48.2c70.3 0 150.6-13.4 150.6-101.3m-82.6-55.1c-25.8 0-36.7 34.2-36.7 55.1s10.9 55.1 36.7 55.1 36.7-34.2 36.7-55.1-10.9-55.1-36.7-55.1"/></svg>
   </div>
   <div class="md-source__repository">
     GitHub
   </div>
 </a>
-      </div>
-    
+      
+    </div>
   </nav>
   
 </header>
@@ -248,9 +227,6 @@
       <a href="../.." class="md-tabs__link">
         
   
-  
-    
-  
   Home
 
       </a>
@@ -266,11 +242,13 @@
   
   
     
+      
+    
+    
     
       <li class="md-tabs__item md-tabs__item--active">
         <a href="../" class="md-tabs__link">
           
-  
   
   Programs
 
@@ -286,11 +264,13 @@
   
   
     
+      
+    
+    
     
       <li class="md-tabs__item">
         <a href="../../guides/decoding/" class="md-tabs__link">
           
-  
   
   Guides
 
@@ -309,9 +289,6 @@
       <a href="../../reference/" class="md-tabs__link">
         
   
-  
-    
-  
   API reference
 
       </a>
@@ -328,9 +305,6 @@
       <a href="https://github.com/atomsforhumanity/qccodec/blob/master/CONTRIBUTING.md" class="md-tabs__link">
         
   
-  
-    
-  
   Contributing
 
       </a>
@@ -346,9 +320,6 @@
     <li class="md-tabs__item">
       <a href="https://github.com/atomsforhumanity/qccodec/blob/master/CHANGELOG.md" class="md-tabs__link">
         
-  
-  
-    
   
   Changelog
 
@@ -392,7 +363,7 @@
       <a href="https://github.com/atomsforhumanity/qccodec" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M202.1 328.7c0 20.9-10.9 55.1-36.7 55.1s-36.7-34.2-36.7-55.1 10.9-55.1 36.7-55.1 36.7 34.2 36.7 55.1M496 278.2c0 31.9-3.2 65.7-17.5 95-37.9 76.6-142.1 74.8-216.7 74.8-75.8 0-186.2 2.7-225.6-74.8-14.6-29-20.2-63.1-20.2-95 0-41.9 13.9-81.5 41.5-113.6-5.2-15.8-7.7-32.4-7.7-48.8 0-21.5 4.9-32.3 14.6-51.8 45.3 0 74.3 9 108.8 36 29-6.9 58.8-10 88.7-10 27 0 54.2 2.9 80.4 9.2 34-26.7 63-35.2 107.8-35.2 9.8 19.5 14.6 30.3 14.6 51.8 0 16.4-2.6 32.7-7.7 48.2 27.5 32.4 39 72.3 39 114.2m-64.3 50.5c0-43.9-26.7-82.6-73.5-82.6-18.9 0-37 3.4-56 6-14.9 2.3-29.8 3.2-45.1 3.2-15.2 0-30.1-.9-45.1-3.2-18.7-2.6-37-6-56-6-46.8 0-73.5 38.7-73.5 82.6 0 87.8 80.4 101.3 150.4 101.3h48.2c70.3 0 150.6-13.4 150.6-101.3m-82.6-55.1c-25.8 0-36.7 34.2-36.7 55.1s10.9 55.1 36.7 55.1 36.7-34.2 36.7-55.1-10.9-55.1-36.7-55.1"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M202.1 328.7c0 20.9-10.9 55.1-36.7 55.1s-36.7-34.2-36.7-55.1 10.9-55.1 36.7-55.1 36.7 34.2 36.7 55.1M496 278.2c0 31.9-3.2 65.7-17.5 95-37.9 76.6-142.1 74.8-216.7 74.8-75.8 0-186.2 2.7-225.6-74.8-14.6-29-20.2-63.1-20.2-95 0-41.9 13.9-81.5 41.5-113.6-5.2-15.8-7.7-32.4-7.7-48.8 0-21.5 4.9-32.3 14.6-51.8 45.3 0 74.3 9 108.8 36 29-6.9 58.8-10 88.7-10 27 0 54.2 2.9 80.4 9.2 34-26.7 63-35.2 107.8-35.2 9.8 19.5 14.6 30.3 14.6 51.8 0 16.4-2.6 32.7-7.7 48.2 27.5 32.4 39 72.3 39 114.2m-64.3 50.5c0-43.9-26.7-82.6-73.5-82.6-18.9 0-37 3.4-56 6-14.9 2.3-29.8 3.2-45.1 3.2-15.2 0-30.1-.9-45.1-3.2-18.7-2.6-37-6-56-6-46.8 0-73.5 38.7-73.5 82.6 0 87.8 80.4 101.3 150.4 101.3h48.2c70.3 0 150.6-13.4 150.6-101.3m-82.6-55.1c-25.8 0-36.7 34.2-36.7 55.1s10.9 55.1 36.7 55.1 36.7-34.2 36.7-55.1-10.9-55.1-36.7-55.1"/></svg>
   </div>
   <div class="md-source__repository">
     GitHub
@@ -416,8 +387,7 @@
   <span class="md-ellipsis">
     
   
-    Home
-  
+  Home
 
     
   </span>
@@ -464,8 +434,7 @@
   <span class="md-ellipsis">
     
   
-    Programs
-  
+  Programs
 
     
   </span>
@@ -475,19 +444,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_2">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Programs
-  
+  Programs
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -500,8 +469,7 @@
   <span class="md-ellipsis">
     
   
-    Overview
-  
+  Overview
 
     
   </span>
@@ -512,10 +480,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -528,8 +496,7 @@
   <span class="md-ellipsis">
     
   
-    CREST
-  
+  CREST
 
     
   </span>
@@ -540,10 +507,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -556,8 +523,7 @@
   <span class="md-ellipsis">
     
   
-    DFTB+
-  
+  DFTB+
 
     
   </span>
@@ -568,10 +534,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -584,8 +550,7 @@
   <span class="md-ellipsis">
     
   
-    geomeTRIC
-  
+  geomeTRIC
 
     
   </span>
@@ -596,10 +561,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -612,8 +577,7 @@
   <span class="md-ellipsis">
     
   
-    ORCA
-  
+  ORCA
 
     
   </span>
@@ -624,10 +588,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -640,8 +604,7 @@
   <span class="md-ellipsis">
     
   
-    Psi4
-  
+  Psi4
 
     
   </span>
@@ -652,10 +615,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -668,8 +631,7 @@
   <span class="md-ellipsis">
     
   
-    Sella
-  
+  Sella
 
     
   </span>
@@ -680,10 +642,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -696,8 +658,7 @@
   <span class="md-ellipsis">
     
   
-    tblite
-  
+  tblite
 
     
   </span>
@@ -708,10 +669,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -724,8 +685,7 @@
   <span class="md-ellipsis">
     
   
-    TeraChem
-  
+  TeraChem
 
     
   </span>
@@ -736,10 +696,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -752,8 +712,7 @@
   <span class="md-ellipsis">
     
   
-    TeraChem servers
-  
+  TeraChem servers
 
     
   </span>
@@ -764,10 +723,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -780,8 +739,7 @@
   <span class="md-ellipsis">
     
   
-    xtb
-  
+  xtb
 
     
   </span>
@@ -792,10 +750,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
     
@@ -829,8 +787,7 @@
   <span class="md-ellipsis">
     
   
-    Machine-learned potentials
-  
+  Machine-learned potentials
 
     
   </span>
@@ -840,19 +797,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_12_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_2_12">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_12_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_2_12">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Machine-learned potentials
-  
+  Machine-learned potentials
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -865,8 +822,7 @@
   <span class="md-ellipsis">
     
   
-    AIMNet2
-  
+  AIMNet2
 
     
   </span>
@@ -877,10 +833,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -893,8 +849,7 @@
   <span class="md-ellipsis">
     
   
-    FAIR-Chem
-  
+  FAIR-Chem
 
     
   </span>
@@ -905,10 +860,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -921,8 +876,7 @@
   <span class="md-ellipsis">
     
   
-    MACE
-  
+  MACE
 
     
   </span>
@@ -933,10 +887,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -949,8 +903,7 @@
   <span class="md-ellipsis">
     
   
-    Orb
-  
+  Orb
 
     
   </span>
@@ -961,10 +914,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
     
@@ -973,7 +926,9 @@
   
     <li class="md-nav__item md-nav__item--active">
       
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+        <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
       
       
         
@@ -986,8 +941,7 @@
   <span class="md-ellipsis">
     
   
-    TorchANI
-  
+  TorchANI
 
     
   </span>
@@ -997,15 +951,14 @@
           <span class="md-nav__icon md-icon"></span>
         </label>
       
-      <a href="./" class="md-nav__link md-nav__link--active">
+      <a href="././" class="md-nav__link md-nav__link--active">
         
   
   
   <span class="md-ellipsis">
     
   
-    TorchANI
-  
+  TorchANI
 
     
   </span>
@@ -1015,6 +968,7 @@
       </a>
       
         
+
 
   
 
@@ -1034,9 +988,9 @@
         <li class="md-nav__item">
   <a href="#examples" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Examples
-      
+      </span>
     </span>
   </a>
   
@@ -1046,9 +1000,9 @@
           <li class="md-nav__item">
   <a href="#single-point-energy-gradient-hessian" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Single point: energy, gradient, Hessian
-      
+      </span>
     </span>
   </a>
   
@@ -1057,9 +1011,9 @@
           <li class="md-nav__item">
   <a href="#many-structures-at-once-batches" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Many structures at once: batches
-      
+      </span>
     </span>
   </a>
   
@@ -1077,18 +1031,20 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -1124,8 +1080,7 @@
   <span class="md-ellipsis">
     
   
-    Guides
-  
+  Guides
 
     
   </span>
@@ -1135,19 +1090,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Guides
-  
+  Guides
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -1160,8 +1115,7 @@
   <span class="md-ellipsis">
     
   
-    Decoding program output
-  
+  Decoding program output
 
     
   </span>
@@ -1172,10 +1126,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1188,8 +1142,7 @@
   <span class="md-ellipsis">
     
   
-    Writing a codec
-  
+  Writing a codec
 
     
   </span>
@@ -1200,10 +1153,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1216,8 +1169,7 @@
   <span class="md-ellipsis">
     
   
-    ASE workflows
-  
+  ASE workflows
 
     
   </span>
@@ -1228,10 +1180,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -1251,8 +1204,7 @@
   <span class="md-ellipsis">
     
   
-    API reference
-  
+  API reference
 
     
   </span>
@@ -1278,8 +1230,7 @@
   <span class="md-ellipsis">
     
   
-    Contributing
-  
+  Contributing
 
     
   </span>
@@ -1305,8 +1256,7 @@
   <span class="md-ellipsis">
     
   
-    Changelog
-  
+  Changelog
 
     
   </span>
@@ -1328,8 +1278,10 @@
               
               <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
                 <div class="md-sidebar__scrollwrap">
+                  
                   <div class="md-sidebar__inner">
                     
+
 
   
 
@@ -1349,9 +1301,9 @@
         <li class="md-nav__item">
   <a href="#examples" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Examples
-      
+      </span>
     </span>
   </a>
   
@@ -1361,9 +1313,9 @@
           <li class="md-nav__item">
   <a href="#single-point-energy-gradient-hessian" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Single point: energy, gradient, Hessian
-      
+      </span>
     </span>
   </a>
   
@@ -1372,9 +1324,9 @@
           <li class="md-nav__item">
   <a href="#many-structures-at-once-batches" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Many structures at once: batches
-      
+      </span>
     </span>
   </a>
   
@@ -1412,6 +1364,7 @@
     <li class="md-path__item">
       <a href="../.." class="md-path__link">
         
+  
   <span class="md-ellipsis">
     Home
   </span>
@@ -1427,9 +1380,13 @@
   
     
     
+    
+    
+    
       <li class="md-path__item">
         <a href="../" class="md-path__link">
           
+  
   <span class="md-ellipsis">
     Programs
   </span>
@@ -1445,9 +1402,13 @@
   
     
     
+    
+    
+    
       <li class="md-path__item">
         <a href="../aimnet2/" class="md-path__link">
           
+  
   <span class="md-ellipsis">
     Machine-learned potentials
   </span>
@@ -1463,9 +1424,9 @@
 
               
               <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
                 
                   
-
 
   
   
@@ -1481,7 +1442,7 @@
 
     <div class="doc doc-contents first">
 
-      <p>TorchANI: the ANI family of machine-learned potentials.</p>
+        <p>TorchANI: the ANI family of machine-learned potentials.</p>
 <p>The codec calls TorchANI (https://github.com/aiqm/torchani) in the calling process;
 install it next to qccompute with <code>pip install torchani</code>. Parameters download on
 first use, and each model is loaded once per process and reused.</p>
@@ -1519,7 +1480,15 @@ computed one structure at a time.</p>
 
 
 
-  <div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
 
 
 
@@ -1541,7 +1510,7 @@ with <code>python script.py</code>. They live in the repository's
 <a href="https://github.com/atomsforhumanity/qccodec/tree/master/examples"><code>examples/</code></a> folder.</p>
 <h3 id="single-point-energy-gradient-hessian">Single point: energy, gradient, Hessian<a class="headerlink" href="#single-point-energy-gradient-hessian" title="Permanent link">&para;</a></h3>
 <p><a href="https://github.com/atomsforhumanity/qccodec/blob/master/examples/torchani/single_point.py"><code>examples/torchani/single_point.py</code></a></p>
-<div class="language-python highlight"><pre><span></span><code><span class="sd">&quot;&quot;&quot;TorchANI single point: energy, gradient, or Hessian from an ANI potential.</span>
+<div class="language-python highlight"><pre><span></span><code><span class="sd">"""TorchANI single point: energy, gradient, or Hessian from an ANI potential.</span>
 
 <span class="sd">Requires: ``pip install qccompute[qccodec] torchani``. TorchANI is a Python library, so nothing</span>
 <span class="sd">has to be on PATH: the model runs in a qccompute worker process of this Python</span>
@@ -1550,15 +1519,15 @@ with <code>python script.py</code>. They live in the repository's
 
 <span class="sd">How the codec talks to TorchANI (https://github.com/aiqm/torchani):</span>
 
-<span class="sd">- ``model.method`` names a model in ``torchani.models``: &quot;ANI2x&quot; (ωB97X/6-31G(d);</span>
-<span class="sd">  H C N O F S Cl), &quot;ANI1x&quot;, &quot;ANI1ccx&quot; (CCSD(T)/CBS; H C N O), &quot;ANI2xr&quot;, &quot;ANI2dr&quot;,</span>
-<span class="sd">  &quot;ANImbis&quot;, &quot;SnnANI2xr&quot;. Case and dashes are ignored. There is no basis set.</span>
+<span class="sd">- ``model.method`` names a model in ``torchani.models``: "ANI2x" (ωB97X/6-31G(d);</span>
+<span class="sd">  H C N O F S Cl), "ANI1x", "ANI1ccx" (CCSD(T)/CBS; H C N O), "ANI2xr", "ANI2dr",</span>
+<span class="sd">  "ANImbis", "SnnANI2xr". Case and dashes are ignored. There is no basis set.</span>
 <span class="sd">- ANI describes neutral closed-shell molecules only; the codec refuses anything else.</span>
-<span class="sd">- ``dtype`` is &quot;float64&quot; by default, for smooth gradients and Hessians; &quot;float32&quot; is</span>
+<span class="sd">- ``dtype`` is "float64" by default, for smooth gradients and Hessians; "float32" is</span>
 <span class="sd">  faster on GPUs.</span>
 <span class="sd">- ANI models are ensembles; ``model_index`` picks one member instead of the average.</span>
 <span class="sd">- Hessians come from automatic differentiation. Energies are in Hartree.</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">qccompute</span><span class="w"> </span><span class="kn">import</span> <span class="n">compute</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">qcdata</span><span class="w"> </span><span class="kn">import</span> <span class="n">CalcType</span><span class="p">,</span> <span class="n">Model</span><span class="p">,</span> <span class="n">ProgramInput</span><span class="p">,</span> <span class="n">Structure</span>
@@ -1567,37 +1536,37 @@ with <code>python script.py</code>. They live in the repository's
 
 <span class="c1"># Coordinates are in bohr (Structure.from_xyz / Structure.open read angstrom files).</span>
 <span class="n">structure</span> <span class="o">=</span> <span class="n">Structure</span><span class="p">(</span>
-    <span class="n">symbols</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;O&quot;</span><span class="p">,</span> <span class="s2">&quot;H&quot;</span><span class="p">,</span> <span class="s2">&quot;H&quot;</span><span class="p">],</span>
+    <span class="n">symbols</span><span class="o">=</span><span class="p">[</span><span class="s2">"O"</span><span class="p">,</span> <span class="s2">"H"</span><span class="p">,</span> <span class="s2">"H"</span><span class="p">],</span>
     <span class="n">geometry</span><span class="o">=</span><span class="p">[[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.524</span><span class="p">,</span> <span class="mf">1.687</span><span class="p">,</span> <span class="mf">0.48</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.146</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.45</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.354</span><span class="p">]],</span>
     <span class="n">charge</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>  <span class="c1"># ANI: neutral closed-shell only</span>
     <span class="n">multiplicity</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
 <span class="p">)</span>
 
 <span class="n">prog_input</span> <span class="o">=</span> <span class="n">ProgramInput</span><span class="p">(</span>
-    <span class="n">program</span><span class="o">=</span><span class="s2">&quot;torchani&quot;</span><span class="p">,</span>
+    <span class="n">program</span><span class="o">=</span><span class="s2">"torchani"</span><span class="p">,</span>
     <span class="n">calctype</span><span class="o">=</span><span class="n">calctype</span><span class="p">,</span>
     <span class="n">structure</span><span class="o">=</span><span class="n">structure</span><span class="p">,</span>
-    <span class="n">model</span><span class="o">=</span><span class="n">Model</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">&quot;ANI2x&quot;</span><span class="p">),</span>  <span class="c1"># or &quot;ANI1ccx&quot;, &quot;ANI1x&quot;, ...</span>
+    <span class="n">model</span><span class="o">=</span><span class="n">Model</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">"ANI2x"</span><span class="p">),</span>  <span class="c1"># or "ANI1ccx", "ANI1x", ...</span>
     <span class="n">keywords</span><span class="o">=</span><span class="p">{</span>
-        <span class="s2">&quot;device&quot;</span><span class="p">:</span> <span class="s2">&quot;cpu&quot;</span><span class="p">,</span>  <span class="c1"># or &quot;cuda&quot;; leave out for the GPU the runner grants</span>
-        <span class="s2">&quot;dtype&quot;</span><span class="p">:</span> <span class="s2">&quot;float64&quot;</span><span class="p">,</span>  <span class="c1"># or &quot;float32&quot;</span>
-        <span class="c1"># &quot;model_index&quot;: 0,  # one member of the ensemble instead of its average</span>
+        <span class="s2">"device"</span><span class="p">:</span> <span class="s2">"cpu"</span><span class="p">,</span>  <span class="c1"># or "cuda"; leave out for the GPU the runner grants</span>
+        <span class="s2">"dtype"</span><span class="p">:</span> <span class="s2">"float64"</span><span class="p">,</span>  <span class="c1"># or "float32"</span>
+        <span class="c1"># "model_index": 0,  # one member of the ensemble instead of its average</span>
     <span class="p">},</span>
 <span class="p">)</span>
 
 <span class="n">output</span> <span class="o">=</span> <span class="n">compute</span><span class="p">(</span><span class="n">prog_input</span><span class="p">)</span>
 
 <span class="n">results</span> <span class="o">=</span> <span class="n">output</span><span class="o">.</span><span class="n">results</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Energy (Hartree):&quot;</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">energy</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Energy (Hartree):"</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">energy</span><span class="p">)</span>
 <span class="k">if</span> <span class="n">results</span><span class="o">.</span><span class="n">gradient</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Gradient (Hartree/bohr):</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">gradient</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Gradient (Hartree/bohr):</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">gradient</span><span class="p">)</span>
 <span class="k">if</span> <span class="n">results</span><span class="o">.</span><span class="n">hessian</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Hessian (Hartree/bohr^2):&quot;</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">hessian</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;torchani version:&quot;</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">provenance</span><span class="o">.</span><span class="n">program_version</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Hessian (Hartree/bohr^2):"</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">hessian</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"torchani version:"</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">provenance</span><span class="o">.</span><span class="n">program_version</span><span class="p">)</span>
 </code></pre></div>
 <h3 id="many-structures-at-once-batches">Many structures at once: batches<a class="headerlink" href="#many-structures-at-once-batches" title="Permanent link">&para;</a></h3>
 <p><a href="https://github.com/atomsforhumanity/qccodec/blob/master/examples/torchani/many_calculations.py"><code>examples/torchani/many_calculations.py</code></a></p>
-<div class="language-python highlight"><pre><span></span><code><span class="sd">&quot;&quot;&quot;TorchANI for many structures at once: a bond scan evaluated in batches.</span>
+<div class="language-python highlight"><pre><span></span><code><span class="sd">"""TorchANI for many structures at once: a bond scan evaluated in batches.</span>
 
 <span class="sd">Requires: what examples/torchani/single_point.py requires.</span>
 
@@ -1605,9 +1574,9 @@ with <code>python script.py</code>. They live in the repository's
 
 <span class="sd">- Pass ``compute`` a list of inputs. Energy and gradient inputs with the same program,</span>
 <span class="sd">  model, and keywords are evaluated in batches, one model call for up to</span>
-<span class="sd">  ``get_codec(&quot;torchani&quot;).max_batch`` (32) structures, in one worker process. On a GPU</span>
+<span class="sd">  ``get_codec("torchani").max_batch`` (32) structures, in one worker process. On a GPU</span>
 <span class="sd">  that is many times faster than one call per structure.</span>
-<span class="sd">- Each structure&#39;s results are what computing it alone gives, to the model&#39;s precision.</span>
+<span class="sd">- Each structure's results are what computing it alone gives, to the model's precision.</span>
 <span class="sd">  Structures in one batch may differ in size, composition, and charge.</span>
 <span class="sd">- Inputs with different models or keywords go in separate batches. Hessians are</span>
 <span class="sd">  computed one structure at a time.</span>
@@ -1616,9 +1585,9 @@ with <code>python script.py</code>. They live in the repository's
 <span class="sd">  its own input.</span>
 <span class="sd">- The model stays loaded in this process, so the next ``compute`` call (the next step</span>
 <span class="sd">  of a path optimization, say) does not load it again.</span>
-<span class="sd">- ``output.execution.extras`` records ``batch_size`` and the structure&#39;s</span>
-<span class="sd">  ``batch_index``; ``logs`` and ``wall_time`` are the whole batch&#39;s.</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">- ``output.execution.extras`` records ``batch_size`` and the structure's</span>
+<span class="sd">  ``batch_index``; ``logs`` and ``wall_time`` are the whole batch's.</span>
+<span class="sd">"""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
@@ -1628,10 +1597,10 @@ with <code>python script.py</code>. They live in the repository's
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">water</span><span class="p">(</span><span class="n">r</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Structure</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Water with one O-H bond stretched to r bohr, the other at 1.81 bohr.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Water with one O-H bond stretched to r bohr, the other at 1.81 bohr."""</span>
     <span class="n">angle</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="mf">104.5</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">Structure</span><span class="p">(</span>
-        <span class="n">symbols</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;O&quot;</span><span class="p">,</span> <span class="s2">&quot;H&quot;</span><span class="p">,</span> <span class="s2">&quot;H&quot;</span><span class="p">],</span>
+        <span class="n">symbols</span><span class="o">=</span><span class="p">[</span><span class="s2">"O"</span><span class="p">,</span> <span class="s2">"H"</span><span class="p">,</span> <span class="s2">"H"</span><span class="p">],</span>
         <span class="n">geometry</span><span class="o">=</span><span class="p">[</span>
             <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">],</span>
             <span class="p">[</span><span class="n">r</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">],</span>
@@ -1643,13 +1612,13 @@ with <code>python script.py</code>. They live in the repository's
 <span class="n">distances</span> <span class="o">=</span> <span class="p">[</span><span class="mf">1.4</span> <span class="o">+</span> <span class="mf">0.1</span> <span class="o">*</span> <span class="n">i</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">20</span><span class="p">)]</span>  <span class="c1"># bohr</span>
 <span class="n">inputs</span> <span class="o">=</span> <span class="p">[</span>
     <span class="n">ProgramInput</span><span class="p">(</span>
-        <span class="n">program</span><span class="o">=</span><span class="s2">&quot;torchani&quot;</span><span class="p">,</span>
+        <span class="n">program</span><span class="o">=</span><span class="s2">"torchani"</span><span class="p">,</span>
         <span class="n">calctype</span><span class="o">=</span><span class="n">CalcType</span><span class="o">.</span><span class="n">gradient</span><span class="p">,</span>  <span class="c1"># or CalcType.energy</span>
         <span class="n">structure</span><span class="o">=</span><span class="n">water</span><span class="p">(</span><span class="n">r</span><span class="p">),</span>
-        <span class="n">model</span><span class="o">=</span><span class="n">Model</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">&quot;ANI2x&quot;</span><span class="p">),</span>
+        <span class="n">model</span><span class="o">=</span><span class="n">Model</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">"ANI2x"</span><span class="p">),</span>
         <span class="n">keywords</span><span class="o">=</span><span class="p">{</span>
-            <span class="s2">&quot;dtype&quot;</span><span class="p">:</span> <span class="s2">&quot;float64&quot;</span><span class="p">,</span>
-            <span class="c1"># &quot;device&quot;: &quot;cpu&quot;,  # or &quot;cuda&quot;; leave out for the GPU the runner grants</span>
+            <span class="s2">"dtype"</span><span class="p">:</span> <span class="s2">"float64"</span><span class="p">,</span>
+            <span class="c1"># "device": "cpu",  # or "cuda"; leave out for the GPU the runner grants</span>
         <span class="p">},</span>
     <span class="p">)</span>
     <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">distances</span>
@@ -1665,20 +1634,22 @@ with <code>python script.py</code>. They live in the repository's
 <span class="n">alone</span> <span class="o">=</span> <span class="p">[</span><span class="n">compute</span><span class="p">(</span><span class="n">inp</span><span class="p">)</span> <span class="k">for</span> <span class="n">inp</span> <span class="ow">in</span> <span class="n">inputs</span><span class="p">]</span>  <span class="c1"># 20 separate calls, for comparison</span>
 <span class="n">separate</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">start</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;r (bohr)  energy (Hartree)  batch_index/batch_size&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"r (bohr)  energy (Hartree)  batch_index/batch_size"</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">r</span><span class="p">,</span> <span class="n">output</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">distances</span><span class="p">,</span> <span class="n">outputs</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
     <span class="n">extras</span> <span class="o">=</span> <span class="n">output</span><span class="o">.</span><span class="n">execution</span><span class="o">.</span><span class="n">extras</span>
     <span class="nb">print</span><span class="p">(</span>
-        <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">r</span><span class="si">:</span><span class="s2">8.2f</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><span class="n">output</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">energy</span><span class="si">:</span><span class="s2">16.8f</span><span class="si">}</span><span class="s2">  &quot;</span>
-        <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">extras</span><span class="p">[</span><span class="s1">&#39;batch_index&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">extras</span><span class="p">[</span><span class="s1">&#39;batch_size&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">r</span><span class="si">:</span><span class="s2">8.2f</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><span class="n">output</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">energy</span><span class="si">:</span><span class="s2">16.8f</span><span class="si">}</span><span class="s2">  "</span>
+        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">extras</span><span class="p">[</span><span class="s1">'batch_index'</span><span class="p">]</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">extras</span><span class="p">[</span><span class="s1">'batch_size'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
     <span class="p">)</span>
 <span class="n">largest</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span>
     <span class="nb">abs</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">energy</span> <span class="o">-</span> <span class="n">b</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">energy</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">alone</span><span class="p">,</span> <span class="n">outputs</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Batched: </span><span class="si">{</span><span class="n">batched</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> s; one at a time: </span><span class="si">{</span><span class="n">separate</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> s&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Largest energy difference from computing alone: </span><span class="si">{</span><span class="n">largest</span><span class="si">:</span><span class="s2">.1e</span><span class="si">}</span><span class="s2"> Hartree&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Batched: </span><span class="si">{</span><span class="n">batched</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> s; one at a time: </span><span class="si">{</span><span class="n">separate</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> s"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Largest energy difference from computing alone: </span><span class="si">{</span><span class="n">largest</span><span class="si">:</span><span class="s2">.1e</span><span class="si">}</span><span class="s2"> Hartree"</span><span class="p">)</span>
 </code></pre></div>
+
+
 
 
 
@@ -1717,8 +1688,8 @@ with <code>python script.py</code>. They live in the repository's
   
   
     Made with
-    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
-      Material for MkDocs
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
     </a>
   
 </div>
@@ -1728,20 +1699,26 @@ with <code>python script.py</code>. They live in the repository's
 </footer>
       
     </div>
-    <div class="md-dialog" data-md-component="dialog">
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
       <div class="md-dialog__inner md-typeset"></div>
     </div>
     
-      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+      
+<div class="md-progress" data-md-component="progress" role="progressbar" aria-label="Loading"></div>
     
     
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.tabs.link", "content.code.annotate", "content.code.copy", "announce.dismiss", "navigation.tabs", "navigation.instant", "navigation.instant.prefetch", "navigation.instant.preview", "navigation.instant.progress", "navigation.path", "navigation.sections", "navigation.top", "navigation.tracking", "search.suggest", "toc.follow"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.tabs.link","content.code.annotate","content.code.copy","announce.dismiss","navigation.tabs","navigation.instant","navigation.instant.prefetch","navigation.instant.preview","navigation.instant.progress","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.suggest","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"default":"latest","provider":"mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.6e080b7b.min.js"></script>
+      
       
     
   </body>

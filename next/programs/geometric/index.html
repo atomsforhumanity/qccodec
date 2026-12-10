@@ -1,4 +1,6 @@
 
+
+
 <!doctype html>
 <html lang="en" class="no-js">
   <head>
@@ -6,13 +8,18 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Program-specific encoders and parsers for quantum chemistry programs, with copy-and-paste examples.">
-      
       
         <meta name="author" content="Colton Hicks">
       
       
         <link rel="canonical" href="https://qccodec.docs.afh.org/next/programs/geometric/">
+      
+      
+      
+        <link rel="describedby" href="../../llms.txt">
+        
+          <link rel="alternate" type="text/markdown" href="./index.md">
+        
       
       
         <link rel="prev" href="../dftbplus/">
@@ -25,7 +32,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="zensical-0.1.6">
     
     
       
@@ -33,10 +40,16 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/classic/main.616b03a6.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/classic/palette.813d4b3f.min.css">
+      
       
       
 
@@ -50,14 +63,12 @@
         
         
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,500,500i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
         <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
       
     
     
-      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
-    
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
 
@@ -78,34 +89,29 @@
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
     <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
-    <label class="md-overlay" for="__drawer"></label>
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
     <div data-md-component="skip">
-      
-        
-        <a href="#geometric" class="md-skip">
-          Skip to content
-        </a>
-      
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
     </div>
     <div data-md-component="announce">
       
-        <aside class="md-banner">
-          <div class="md-banner__inner md-grid md-typeset">
-            
-              <button class="md-banner__button md-icon" aria-label="Don't show this again">
-                
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
-              </button>
-            
-            Pre-release documentation for the next version (alpha). The stable docs are at the
-    <a href="https://qccodec.docs.afh.org/">site root</a>.
-          </div>
-          
-            <script>var el=document.querySelector("[data-md-component=announce]");if(el){var content=el.querySelector(".md-typeset");__md_hash(content.innerHTML)===__md_get("__announce")&&(el.hidden=!0)}</script>
-          
-        </aside>
-      
     </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+          <aside class="md-banner md-banner--warning">
+            <div class="md-banner__inner md-grid md-typeset">
+              
+  These docs are for a version other than the latest release.
+  <a href="../../.."><strong>Go to the latest release's docs.</strong></a>
+
+            </div>
+            <script>var el=document.querySelector("[data-md-component=outdated]"),base=new URL("../..",location),outdated=__md_get("__outdated",sessionStorage,base);!0===outdated&&el&&(el.hidden=!1)</script>
+          </aside>
+        
+      </div>
     
     
       
@@ -121,6 +127,7 @@
     <label class="md-header__button md-icon" for="__drawer">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
     </label>
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
@@ -175,56 +182,28 @@
         <label class="md-header__button md-icon" for="__search">
           
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+          <span class="md-visually-hidden">Search</span>
         </label>
-        <div class="md-search" data-md-component="search" role="dialog">
-  <label class="md-search__overlay" for="__search"></label>
-  <div class="md-search__inner" role="search">
-    <form class="md-search__form" name="search">
-      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
-      <label class="md-search__icon md-icon" for="__search">
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
-      </label>
-      <nav class="md-search__options" aria-label="Search">
-        
-        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
-          
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
-        </button>
-      </nav>
-      
-        <div class="md-search__suggest" data-md-component="search-suggest"></div>
-      
-    </form>
-    <div class="md-search__output">
-      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
-        <div class="md-search-result" data-md-component="search-result">
-          <div class="md-search-result__meta">
-            Initializing search
-          </div>
-          <ol class="md-search-result__list" role="presentation"></ol>
-        </div>
-      </div>
-    </div>
-  </div>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
 </div>
       
     
-    
-      <div class="md-header__source">
+    <div class="md-header__source">
+      
         <a href="https://github.com/atomsforhumanity/qccodec" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M202.1 328.7c0 20.9-10.9 55.1-36.7 55.1s-36.7-34.2-36.7-55.1 10.9-55.1 36.7-55.1 36.7 34.2 36.7 55.1M496 278.2c0 31.9-3.2 65.7-17.5 95-37.9 76.6-142.1 74.8-216.7 74.8-75.8 0-186.2 2.7-225.6-74.8-14.6-29-20.2-63.1-20.2-95 0-41.9 13.9-81.5 41.5-113.6-5.2-15.8-7.7-32.4-7.7-48.8 0-21.5 4.9-32.3 14.6-51.8 45.3 0 74.3 9 108.8 36 29-6.9 58.8-10 88.7-10 27 0 54.2 2.9 80.4 9.2 34-26.7 63-35.2 107.8-35.2 9.8 19.5 14.6 30.3 14.6 51.8 0 16.4-2.6 32.7-7.7 48.2 27.5 32.4 39 72.3 39 114.2m-64.3 50.5c0-43.9-26.7-82.6-73.5-82.6-18.9 0-37 3.4-56 6-14.9 2.3-29.8 3.2-45.1 3.2-15.2 0-30.1-.9-45.1-3.2-18.7-2.6-37-6-56-6-46.8 0-73.5 38.7-73.5 82.6 0 87.8 80.4 101.3 150.4 101.3h48.2c70.3 0 150.6-13.4 150.6-101.3m-82.6-55.1c-25.8 0-36.7 34.2-36.7 55.1s10.9 55.1 36.7 55.1 36.7-34.2 36.7-55.1-10.9-55.1-36.7-55.1"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M202.1 328.7c0 20.9-10.9 55.1-36.7 55.1s-36.7-34.2-36.7-55.1 10.9-55.1 36.7-55.1 36.7 34.2 36.7 55.1M496 278.2c0 31.9-3.2 65.7-17.5 95-37.9 76.6-142.1 74.8-216.7 74.8-75.8 0-186.2 2.7-225.6-74.8-14.6-29-20.2-63.1-20.2-95 0-41.9 13.9-81.5 41.5-113.6-5.2-15.8-7.7-32.4-7.7-48.8 0-21.5 4.9-32.3 14.6-51.8 45.3 0 74.3 9 108.8 36 29-6.9 58.8-10 88.7-10 27 0 54.2 2.9 80.4 9.2 34-26.7 63-35.2 107.8-35.2 9.8 19.5 14.6 30.3 14.6 51.8 0 16.4-2.6 32.7-7.7 48.2 27.5 32.4 39 72.3 39 114.2m-64.3 50.5c0-43.9-26.7-82.6-73.5-82.6-18.9 0-37 3.4-56 6-14.9 2.3-29.8 3.2-45.1 3.2-15.2 0-30.1-.9-45.1-3.2-18.7-2.6-37-6-56-6-46.8 0-73.5 38.7-73.5 82.6 0 87.8 80.4 101.3 150.4 101.3h48.2c70.3 0 150.6-13.4 150.6-101.3m-82.6-55.1c-25.8 0-36.7 34.2-36.7 55.1s10.9 55.1 36.7 55.1 36.7-34.2 36.7-55.1-10.9-55.1-36.7-55.1"/></svg>
   </div>
   <div class="md-source__repository">
     GitHub
   </div>
 </a>
-      </div>
-    
+      
+    </div>
   </nav>
   
 </header>
@@ -248,9 +227,6 @@
       <a href="../.." class="md-tabs__link">
         
   
-  
-    
-  
   Home
 
       </a>
@@ -266,11 +242,13 @@
   
   
     
+      
+    
+    
     
       <li class="md-tabs__item md-tabs__item--active">
         <a href="../" class="md-tabs__link">
           
-  
   
   Programs
 
@@ -286,11 +264,13 @@
   
   
     
+      
+    
+    
     
       <li class="md-tabs__item">
         <a href="../../guides/decoding/" class="md-tabs__link">
           
-  
   
   Guides
 
@@ -309,9 +289,6 @@
       <a href="../../reference/" class="md-tabs__link">
         
   
-  
-    
-  
   API reference
 
       </a>
@@ -328,9 +305,6 @@
       <a href="https://github.com/atomsforhumanity/qccodec/blob/master/CONTRIBUTING.md" class="md-tabs__link">
         
   
-  
-    
-  
   Contributing
 
       </a>
@@ -346,9 +320,6 @@
     <li class="md-tabs__item">
       <a href="https://github.com/atomsforhumanity/qccodec/blob/master/CHANGELOG.md" class="md-tabs__link">
         
-  
-  
-    
   
   Changelog
 
@@ -392,7 +363,7 @@
       <a href="https://github.com/atomsforhumanity/qccodec" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M202.1 328.7c0 20.9-10.9 55.1-36.7 55.1s-36.7-34.2-36.7-55.1 10.9-55.1 36.7-55.1 36.7 34.2 36.7 55.1M496 278.2c0 31.9-3.2 65.7-17.5 95-37.9 76.6-142.1 74.8-216.7 74.8-75.8 0-186.2 2.7-225.6-74.8-14.6-29-20.2-63.1-20.2-95 0-41.9 13.9-81.5 41.5-113.6-5.2-15.8-7.7-32.4-7.7-48.8 0-21.5 4.9-32.3 14.6-51.8 45.3 0 74.3 9 108.8 36 29-6.9 58.8-10 88.7-10 27 0 54.2 2.9 80.4 9.2 34-26.7 63-35.2 107.8-35.2 9.8 19.5 14.6 30.3 14.6 51.8 0 16.4-2.6 32.7-7.7 48.2 27.5 32.4 39 72.3 39 114.2m-64.3 50.5c0-43.9-26.7-82.6-73.5-82.6-18.9 0-37 3.4-56 6-14.9 2.3-29.8 3.2-45.1 3.2-15.2 0-30.1-.9-45.1-3.2-18.7-2.6-37-6-56-6-46.8 0-73.5 38.7-73.5 82.6 0 87.8 80.4 101.3 150.4 101.3h48.2c70.3 0 150.6-13.4 150.6-101.3m-82.6-55.1c-25.8 0-36.7 34.2-36.7 55.1s10.9 55.1 36.7 55.1 36.7-34.2 36.7-55.1-10.9-55.1-36.7-55.1"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M202.1 328.7c0 20.9-10.9 55.1-36.7 55.1s-36.7-34.2-36.7-55.1 10.9-55.1 36.7-55.1 36.7 34.2 36.7 55.1M496 278.2c0 31.9-3.2 65.7-17.5 95-37.9 76.6-142.1 74.8-216.7 74.8-75.8 0-186.2 2.7-225.6-74.8-14.6-29-20.2-63.1-20.2-95 0-41.9 13.9-81.5 41.5-113.6-5.2-15.8-7.7-32.4-7.7-48.8 0-21.5 4.9-32.3 14.6-51.8 45.3 0 74.3 9 108.8 36 29-6.9 58.8-10 88.7-10 27 0 54.2 2.9 80.4 9.2 34-26.7 63-35.2 107.8-35.2 9.8 19.5 14.6 30.3 14.6 51.8 0 16.4-2.6 32.7-7.7 48.2 27.5 32.4 39 72.3 39 114.2m-64.3 50.5c0-43.9-26.7-82.6-73.5-82.6-18.9 0-37 3.4-56 6-14.9 2.3-29.8 3.2-45.1 3.2-15.2 0-30.1-.9-45.1-3.2-18.7-2.6-37-6-56-6-46.8 0-73.5 38.7-73.5 82.6 0 87.8 80.4 101.3 150.4 101.3h48.2c70.3 0 150.6-13.4 150.6-101.3m-82.6-55.1c-25.8 0-36.7 34.2-36.7 55.1s10.9 55.1 36.7 55.1 36.7-34.2 36.7-55.1-10.9-55.1-36.7-55.1"/></svg>
   </div>
   <div class="md-source__repository">
     GitHub
@@ -416,8 +387,7 @@
   <span class="md-ellipsis">
     
   
-    Home
-  
+  Home
 
     
   </span>
@@ -464,8 +434,7 @@
   <span class="md-ellipsis">
     
   
-    Programs
-  
+  Programs
 
     
   </span>
@@ -475,19 +444,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_2">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Programs
-  
+  Programs
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -500,8 +469,7 @@
   <span class="md-ellipsis">
     
   
-    Overview
-  
+  Overview
 
     
   </span>
@@ -512,10 +480,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -528,8 +496,7 @@
   <span class="md-ellipsis">
     
   
-    CREST
-  
+  CREST
 
     
   </span>
@@ -540,10 +507,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -556,8 +523,7 @@
   <span class="md-ellipsis">
     
   
-    DFTB+
-  
+  DFTB+
 
     
   </span>
@@ -568,10 +534,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
     
@@ -580,7 +546,9 @@
   
     <li class="md-nav__item md-nav__item--active">
       
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+        <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
       
       
         
@@ -593,8 +561,7 @@
   <span class="md-ellipsis">
     
   
-    geomeTRIC
-  
+  geomeTRIC
 
     
   </span>
@@ -604,15 +571,14 @@
           <span class="md-nav__icon md-icon"></span>
         </label>
       
-      <a href="./" class="md-nav__link md-nav__link--active">
+      <a href="././" class="md-nav__link md-nav__link--active">
         
   
   
   <span class="md-ellipsis">
     
   
-    geomeTRIC
-  
+  geomeTRIC
 
     
   </span>
@@ -622,6 +588,7 @@
       </a>
       
         
+
 
   
 
@@ -641,9 +608,9 @@
         <li class="md-nav__item">
   <a href="#examples" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Examples
-      
+      </span>
     </span>
   </a>
   
@@ -653,9 +620,9 @@
           <li class="md-nav__item">
   <a href="#optimization" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Optimization
-      
+      </span>
     </span>
   </a>
   
@@ -664,9 +631,9 @@
           <li class="md-nav__item">
   <a href="#transition-state" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Transition state
-      
+      </span>
     </span>
   </a>
   
@@ -675,9 +642,9 @@
           <li class="md-nav__item">
   <a href="#many-calculations-at-once" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Many calculations at once
-      
+      </span>
     </span>
   </a>
   
@@ -686,9 +653,9 @@
           <li class="md-nav__item">
   <a href="#irc" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         IRC
-      
+      </span>
     </span>
   </a>
   
@@ -706,10 +673,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -722,8 +689,7 @@
   <span class="md-ellipsis">
     
   
-    ORCA
-  
+  ORCA
 
     
   </span>
@@ -734,10 +700,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -750,8 +716,7 @@
   <span class="md-ellipsis">
     
   
-    Psi4
-  
+  Psi4
 
     
   </span>
@@ -762,10 +727,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -778,8 +743,7 @@
   <span class="md-ellipsis">
     
   
-    Sella
-  
+  Sella
 
     
   </span>
@@ -790,10 +754,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -806,8 +770,7 @@
   <span class="md-ellipsis">
     
   
-    tblite
-  
+  tblite
 
     
   </span>
@@ -818,10 +781,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -834,8 +797,7 @@
   <span class="md-ellipsis">
     
   
-    TeraChem
-  
+  TeraChem
 
     
   </span>
@@ -846,10 +808,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -862,8 +824,7 @@
   <span class="md-ellipsis">
     
   
-    TeraChem servers
-  
+  TeraChem servers
 
     
   </span>
@@ -874,10 +835,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -890,8 +851,7 @@
   <span class="md-ellipsis">
     
   
-    xtb
-  
+  xtb
 
     
   </span>
@@ -902,10 +862,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -937,8 +897,7 @@
   <span class="md-ellipsis">
     
   
-    Machine-learned potentials
-  
+  Machine-learned potentials
 
     
   </span>
@@ -948,19 +907,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_12_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_12">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_12_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_12">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Machine-learned potentials
-  
+  Machine-learned potentials
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -973,8 +932,7 @@
   <span class="md-ellipsis">
     
   
-    AIMNet2
-  
+  AIMNet2
 
     
   </span>
@@ -985,10 +943,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1001,8 +959,7 @@
   <span class="md-ellipsis">
     
   
-    FAIR-Chem
-  
+  FAIR-Chem
 
     
   </span>
@@ -1013,10 +970,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1029,8 +986,7 @@
   <span class="md-ellipsis">
     
   
-    MACE
-  
+  MACE
 
     
   </span>
@@ -1041,10 +997,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1057,8 +1013,7 @@
   <span class="md-ellipsis">
     
   
-    Orb
-  
+  Orb
 
     
   </span>
@@ -1069,10 +1024,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1085,8 +1040,7 @@
   <span class="md-ellipsis">
     
   
-    TorchANI
-  
+  TorchANI
 
     
   </span>
@@ -1097,18 +1051,20 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -1144,8 +1100,7 @@
   <span class="md-ellipsis">
     
   
-    Guides
-  
+  Guides
 
     
   </span>
@@ -1155,19 +1110,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Guides
-  
+  Guides
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -1180,8 +1135,7 @@
   <span class="md-ellipsis">
     
   
-    Decoding program output
-  
+  Decoding program output
 
     
   </span>
@@ -1192,10 +1146,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1208,8 +1162,7 @@
   <span class="md-ellipsis">
     
   
-    Writing a codec
-  
+  Writing a codec
 
     
   </span>
@@ -1220,10 +1173,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1236,8 +1189,7 @@
   <span class="md-ellipsis">
     
   
-    ASE workflows
-  
+  ASE workflows
 
     
   </span>
@@ -1248,10 +1200,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -1271,8 +1224,7 @@
   <span class="md-ellipsis">
     
   
-    API reference
-  
+  API reference
 
     
   </span>
@@ -1298,8 +1250,7 @@
   <span class="md-ellipsis">
     
   
-    Contributing
-  
+  Contributing
 
     
   </span>
@@ -1325,8 +1276,7 @@
   <span class="md-ellipsis">
     
   
-    Changelog
-  
+  Changelog
 
     
   </span>
@@ -1348,8 +1298,10 @@
               
               <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
                 <div class="md-sidebar__scrollwrap">
+                  
                   <div class="md-sidebar__inner">
                     
+
 
   
 
@@ -1369,9 +1321,9 @@
         <li class="md-nav__item">
   <a href="#examples" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Examples
-      
+      </span>
     </span>
   </a>
   
@@ -1381,9 +1333,9 @@
           <li class="md-nav__item">
   <a href="#optimization" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Optimization
-      
+      </span>
     </span>
   </a>
   
@@ -1392,9 +1344,9 @@
           <li class="md-nav__item">
   <a href="#transition-state" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Transition state
-      
+      </span>
     </span>
   </a>
   
@@ -1403,9 +1355,9 @@
           <li class="md-nav__item">
   <a href="#many-calculations-at-once" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Many calculations at once
-      
+      </span>
     </span>
   </a>
   
@@ -1414,9 +1366,9 @@
           <li class="md-nav__item">
   <a href="#irc" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         IRC
-      
+      </span>
     </span>
   </a>
   
@@ -1454,6 +1406,7 @@
     <li class="md-path__item">
       <a href="../.." class="md-path__link">
         
+  
   <span class="md-ellipsis">
     Home
   </span>
@@ -1469,9 +1422,13 @@
   
     
     
+    
+    
+    
       <li class="md-path__item">
         <a href="../" class="md-path__link">
           
+  
   <span class="md-ellipsis">
     Programs
   </span>
@@ -1487,9 +1444,9 @@
 
               
               <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
                 
                   
-
 
   
   
@@ -1505,7 +1462,7 @@
 
     <div class="doc doc-contents first">
 
-      <p>geomeTRIC: optimizations, transition-state searches, and IRCs driving another program.</p>
+        <p>geomeTRIC: optimizations, transition-state searches, and IRCs driving another program.</p>
 <p>geomeTRIC runs in Python and asks for gradients through a callback: every step is a
 full <code>gradient</code> calculation of the program named in <code>subprograms</code>, run by qccompute
 like any other calculation and kept in the trajectory. Any codec with gradients works
@@ -1563,7 +1520,15 @@ geomeTRIC's traceback is in the output's <code>traceback</code>.</p>
 
 
 
-  <div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
 
 
 
@@ -1585,7 +1550,7 @@ with <code>python script.py</code>. They live in the repository's
 <a href="https://github.com/atomsforhumanity/qccodec/tree/master/examples"><code>examples/</code></a> folder.</p>
 <h3 id="optimization">Optimization<a class="headerlink" href="#optimization" title="Permanent link">&para;</a></h3>
 <p><a href="https://github.com/atomsforhumanity/qccodec/blob/master/examples/geometric/optimization.py"><code>examples/geometric/optimization.py</code></a></p>
-<div class="language-python highlight"><pre><span></span><code><span class="sd">&quot;&quot;&quot;geomeTRIC geometry optimization driving another program&#39;s gradients.</span>
+<div class="language-python highlight"><pre><span></span><code><span class="sd">"""geomeTRIC geometry optimization driving another program's gradients.</span>
 
 <span class="sd">Requires: ``pip install qccompute[qccodec] qccodec[geometric]`` (geomeTRIC itself) and the</span>
 <span class="sd">gradient program on PATH. This example uses CREST for fast GFN2-xTB gradients:</span>
@@ -1594,28 +1559,28 @@ with <code>python script.py</code>. They live in the repository's
 <span class="sd">How it works (https://geometric.readthedocs.io/):</span>
 
 <span class="sd">- geomeTRIC runs in Python and asks for a gradient at every step. Each one is a full</span>
-<span class="sd">  ``gradient`` calculation of the program in ``subprograms``, with that program&#39;s own</span>
+<span class="sd">  ``gradient`` calculation of the program in ``subprograms``, with that program's own</span>
 <span class="sd">  model and keywords, so any program with gradients works: CREST, xtb, Psi4, ORCA,</span>
 <span class="sd">  TeraChem, ... Swap the ``ProgramSpec`` below for one of the commented alternatives.</span>
-<span class="sd">- ``keywords`` are geomeTRIC&#39;s optimizer parameters (``geometric.params.OptParams``,</span>
+<span class="sd">- ``keywords`` are geomeTRIC's optimizer parameters (``geometric.params.OptParams``,</span>
 <span class="sd">  the long ``geometric-optimize --help`` names). geomeTRIC ignores names it does not</span>
 <span class="sd">  know, so check spelling against its documentation.</span>
-<span class="sd">- ``coordsys``: &quot;tric&quot; (default, translation-rotation internal coordinates, good for</span>
-<span class="sd">  several molecules), &quot;dlc&quot;, &quot;prim&quot;, or &quot;cart&quot;.</span>
-<span class="sd">- ``constraints`` use geomeTRIC&#39;s dictionary format with 0-based atom indices,</span>
+<span class="sd">- ``coordsys``: "tric" (default, translation-rotation internal coordinates, good for</span>
+<span class="sd">  several molecules), "dlc", "prim", or "cart".</span>
+<span class="sd">- ``constraints`` use geomeTRIC's dictionary format with 0-based atom indices,</span>
 <span class="sd">  distances in bohr, and angles in degrees. Scans are not supported.</span>
-<span class="sd">- Each step in ``results.frames`` is a frame: its structure and the child&#39;s</span>
+<span class="sd">- Each step in ``results.frames`` is a frame: its structure and the child's</span>
 <span class="sd">  results (energy, gradient, charges, ...), whichever program it is.</span>
 <span class="sd">- QM/MM: this is the way to optimize a QM region in point charges with Psi4, since</span>
-<span class="sd">  Psi4 1.11&#39;s own optimizer cannot (see the Psi4 child below). The charges stay fixed.</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">  Psi4 1.11's own optimizer cannot (see the Psi4 child below). The charges stay fixed.</span>
+<span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">qccompute</span><span class="w"> </span><span class="kn">import</span> <span class="n">compute</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">qcdata</span><span class="w"> </span><span class="kn">import</span> <span class="n">CalcType</span><span class="p">,</span> <span class="n">Model</span><span class="p">,</span> <span class="n">ProgramInput</span><span class="p">,</span> <span class="n">ProgramSpec</span><span class="p">,</span> <span class="n">Structure</span>
 
 <span class="c1"># Coordinates are in bohr.</span>
 <span class="n">structure</span> <span class="o">=</span> <span class="n">Structure</span><span class="p">(</span>
-    <span class="n">symbols</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;O&quot;</span><span class="p">,</span> <span class="s2">&quot;H&quot;</span><span class="p">,</span> <span class="s2">&quot;H&quot;</span><span class="p">],</span>
+    <span class="n">symbols</span><span class="o">=</span><span class="p">[</span><span class="s2">"O"</span><span class="p">,</span> <span class="s2">"H"</span><span class="p">,</span> <span class="s2">"H"</span><span class="p">],</span>
     <span class="n">geometry</span><span class="o">=</span><span class="p">[[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.524</span><span class="p">,</span> <span class="mf">1.687</span><span class="p">,</span> <span class="mf">0.48</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.146</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.45</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.354</span><span class="p">]],</span>
     <span class="n">charge</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
     <span class="n">multiplicity</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
@@ -1623,61 +1588,61 @@ with <code>python script.py</code>. They live in the repository's
 
 <span class="c1"># The program that computes energies and gradients: CREST with GFN2-xTB.</span>
 <span class="n">gradient_program</span> <span class="o">=</span> <span class="n">ProgramSpec</span><span class="p">(</span>
-    <span class="n">program</span><span class="o">=</span><span class="s2">&quot;crest&quot;</span><span class="p">,</span>
+    <span class="n">program</span><span class="o">=</span><span class="s2">"crest"</span><span class="p">,</span>
     <span class="n">calctype</span><span class="o">=</span><span class="n">CalcType</span><span class="o">.</span><span class="n">gradient</span><span class="p">,</span>
-    <span class="n">model</span><span class="o">=</span><span class="n">Model</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">&quot;gfn2&quot;</span><span class="p">),</span>
-    <span class="n">keywords</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;threads&quot;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;calculation&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;level&quot;</span><span class="p">:</span> <span class="p">[{</span><span class="s2">&quot;alpb&quot;</span><span class="p">:</span> <span class="s2">&quot;water&quot;</span><span class="p">}]}},</span>
+    <span class="n">model</span><span class="o">=</span><span class="n">Model</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">"gfn2"</span><span class="p">),</span>
+    <span class="n">keywords</span><span class="o">=</span><span class="p">{</span><span class="s2">"threads"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"calculation"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"level"</span><span class="p">:</span> <span class="p">[{</span><span class="s2">"alpb"</span><span class="p">:</span> <span class="s2">"water"</span><span class="p">}]}},</span>
 <span class="p">)</span>
 
 <span class="c1"># xtb instead (examples/xtb/single_point.py lists its keywords):</span>
 <span class="c1"># gradient_program = ProgramSpec(</span>
-<span class="c1">#     program=&quot;xtb&quot;,</span>
+<span class="c1">#     program="xtb",</span>
 <span class="c1">#     calctype=CalcType.gradient,</span>
-<span class="c1">#     model=Model(method=&quot;gfn2&quot;),</span>
-<span class="c1">#     keywords={&quot;alpb&quot;: &quot;water&quot;},</span>
+<span class="c1">#     model=Model(method="gfn2"),</span>
+<span class="c1">#     keywords={"alpb": "water"},</span>
 <span class="c1"># )</span>
 
 <span class="c1"># Psi4 instead, here with QM/MM point charges [charge, [x, y, z]] in bohr:</span>
 <span class="c1"># gradient_program = ProgramSpec(</span>
-<span class="c1">#     program=&quot;psi4&quot;,</span>
+<span class="c1">#     program="psi4",</span>
 <span class="c1">#     calctype=CalcType.gradient,</span>
-<span class="c1">#     model=Model(method=&quot;wb97x-d&quot;, basis=&quot;def2-svp&quot;),</span>
+<span class="c1">#     model=Model(method="wb97x-d", basis="def2-svp"),</span>
 <span class="c1">#     keywords={</span>
-<span class="c1">#         &quot;external_potentials&quot;: [[-0.2, [0.0, 0.0, 8.0]], [0.2, [2.0, 2.0, 9.0]]],</span>
+<span class="c1">#         "external_potentials": [[-0.2, [0.0, 0.0, 8.0]], [0.2, [2.0, 2.0, 9.0]]],</span>
 <span class="c1">#     },</span>
-<span class="c1">#     cmdline_args=[&quot;-n&quot;, &quot;1&quot;, &quot;--memory&quot;, &quot;2GB&quot;],</span>
+<span class="c1">#     cmdline_args=["-n", "1", "--memory", "2GB"],</span>
 <span class="c1"># )</span>
 
 <span class="c1"># TeraChem instead (GPU); pass propagate_wfn=True to compute() below:</span>
 <span class="c1"># gradient_program = ProgramSpec(</span>
-<span class="c1">#     program=&quot;terachem&quot;,</span>
+<span class="c1">#     program="terachem",</span>
 <span class="c1">#     calctype=CalcType.gradient,</span>
-<span class="c1">#     model=Model(method=&quot;wb97xd3&quot;, basis=&quot;def2-svp&quot;),</span>
-<span class="c1">#     keywords={&quot;dftd&quot;: &quot;d3&quot;},</span>
+<span class="c1">#     model=Model(method="wb97xd3", basis="def2-svp"),</span>
+<span class="c1">#     keywords={"dftd": "d3"},</span>
 <span class="c1"># )</span>
 
 <span class="n">prog_input</span> <span class="o">=</span> <span class="n">ProgramInput</span><span class="p">(</span>
-    <span class="n">program</span><span class="o">=</span><span class="s2">&quot;geometric&quot;</span><span class="p">,</span>
+    <span class="n">program</span><span class="o">=</span><span class="s2">"geometric"</span><span class="p">,</span>
     <span class="n">calctype</span><span class="o">=</span><span class="n">CalcType</span><span class="o">.</span><span class="n">optimization</span><span class="p">,</span>
     <span class="n">structure</span><span class="o">=</span><span class="n">structure</span><span class="p">,</span>
     <span class="n">subprograms</span><span class="o">=</span><span class="p">[</span><span class="n">gradient_program</span><span class="p">],</span>
     <span class="n">keywords</span><span class="o">=</span><span class="p">{</span>
-        <span class="s2">&quot;coordsys&quot;</span><span class="p">:</span> <span class="s2">&quot;tric&quot;</span><span class="p">,</span>  <span class="c1"># or &quot;dlc&quot;, &quot;prim&quot;, &quot;cart&quot;</span>
-        <span class="s2">&quot;maxiter&quot;</span><span class="p">:</span> <span class="mi">100</span><span class="p">,</span>  <span class="c1"># maximum optimization steps</span>
-        <span class="s2">&quot;convergence_set&quot;</span><span class="p">:</span> <span class="s2">&quot;gau&quot;</span><span class="p">,</span>  <span class="c1"># or &quot;gau_loose&quot;, &quot;gau_tight&quot;, &quot;gau_verytight&quot;, ...</span>
+        <span class="s2">"coordsys"</span><span class="p">:</span> <span class="s2">"tric"</span><span class="p">,</span>  <span class="c1"># or "dlc", "prim", "cart"</span>
+        <span class="s2">"maxiter"</span><span class="p">:</span> <span class="mi">100</span><span class="p">,</span>  <span class="c1"># maximum optimization steps</span>
+        <span class="s2">"convergence_set"</span><span class="p">:</span> <span class="s2">"gau"</span><span class="p">,</span>  <span class="c1"># or "gau_loose", "gau_tight", "gau_verytight", ...</span>
         <span class="c1"># Individual criteria override the set (Hartree, Hartree/bohr, angstrom):</span>
-        <span class="c1"># &quot;convergence_energy&quot;: 1e-6,</span>
-        <span class="c1"># &quot;convergence_grms&quot;: 3e-4,</span>
-        <span class="c1"># &quot;convergence_gmax&quot;: 4.5e-4,</span>
-        <span class="c1"># &quot;convergence_drms&quot;: 1.2e-3,</span>
-        <span class="c1"># &quot;convergence_dmax&quot;: 1.8e-3,</span>
-        <span class="c1"># &quot;trust&quot;: 0.1,  # starting trust radius (angstrom)</span>
-        <span class="c1"># &quot;tmax&quot;: 0.3,  # largest trust radius (angstrom)</span>
+        <span class="c1"># "convergence_energy": 1e-6,</span>
+        <span class="c1"># "convergence_grms": 3e-4,</span>
+        <span class="c1"># "convergence_gmax": 4.5e-4,</span>
+        <span class="c1"># "convergence_drms": 1.2e-3,</span>
+        <span class="c1"># "convergence_dmax": 1.8e-3,</span>
+        <span class="c1"># "trust": 0.1,  # starting trust radius (angstrom)</span>
+        <span class="c1"># "tmax": 0.3,  # largest trust radius (angstrom)</span>
         <span class="c1">#</span>
         <span class="c1"># Constraints (0-based atom indices; distances in bohr, angles in degrees):</span>
-        <span class="c1"># &quot;constraints&quot;: {</span>
-        <span class="c1">#     &quot;freeze&quot;: [{&quot;type&quot;: &quot;xyz&quot;, &quot;indices&quot;: [0]}],  # fix the oxygen in place</span>
-        <span class="c1">#     &quot;set&quot;: [{&quot;type&quot;: &quot;angle&quot;, &quot;indices&quot;: [1, 0, 2], &quot;value&quot;: 104.5}],</span>
+        <span class="c1"># "constraints": {</span>
+        <span class="c1">#     "freeze": [{"type": "xyz", "indices": [0]}],  # fix the oxygen in place</span>
+        <span class="c1">#     "set": [{"type": "angle", "indices": [1, 0, 2], "value": 104.5}],</span>
         <span class="c1"># },</span>
     <span class="p">},</span>
 <span class="p">)</span>
@@ -1688,17 +1653,17 @@ with <code>python script.py</code>. They live in the repository's
 <span class="p">)</span>
 
 <span class="n">results</span> <span class="o">=</span> <span class="n">output</span><span class="o">.</span><span class="n">results</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Frames (structures evaluated):&quot;</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">results</span><span class="o">.</span><span class="n">frames</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Energies (Hartree):&quot;</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">energies</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Final gradient (Hartree/bohr):</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">frames</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">gradient</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Final structure (bohr):</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">final_structure</span><span class="o">.</span><span class="n">geometry</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Gradient program:&quot;</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">frames</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">provenance</span><span class="o">.</span><span class="n">program</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Frames (structures evaluated):"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">results</span><span class="o">.</span><span class="n">frames</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Energies (Hartree):"</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">energies</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Final gradient (Hartree/bohr):</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">frames</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">gradient</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Final structure (bohr):</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">final_structure</span><span class="o">.</span><span class="n">geometry</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Gradient program:"</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">frames</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">provenance</span><span class="o">.</span><span class="n">program</span><span class="p">)</span>
 <span class="c1"># Save the trajectory, e.g. to view in a molecule viewer:</span>
-<span class="c1"># results.save(&quot;optimization.json&quot;); results.final_structure.save(&quot;final.xyz&quot;)</span>
+<span class="c1"># results.save("optimization.json"); results.final_structure.save("final.xyz")</span>
 </code></pre></div>
 <h3 id="transition-state">Transition state<a class="headerlink" href="#transition-state" title="Permanent link">&para;</a></h3>
 <p><a href="https://github.com/atomsforhumanity/qccodec/blob/master/examples/geometric/transition_state.py"><code>examples/geometric/transition_state.py</code></a></p>
-<div class="language-python highlight"><pre><span></span><code><span class="sd">&quot;&quot;&quot;geomeTRIC transition-state search driving another program&#39;s gradients.</span>
+<div class="language-python highlight"><pre><span></span><code><span class="sd">"""geomeTRIC transition-state search driving another program's gradients.</span>
 
 <span class="sd">Requires: ``pip install qccompute[qccodec] qccodec[geometric]`` (geomeTRIC itself) and the</span>
 <span class="sd">gradient program on PATH. This example uses CREST for fast GFN2-xTB gradients:</span>
@@ -1706,24 +1671,24 @@ with <code>python script.py</code>. They live in the repository's
 
 <span class="sd">Notes for geomeTRIC transition-state searches (https://geometric.readthedocs.io/):</span>
 
-<span class="sd">- ``CalcType.transition_state`` turns on geomeTRIC&#39;s saddle-point optimizer.</span>
+<span class="sd">- ``CalcType.transition_state`` turns on geomeTRIC's saddle-point optimizer.</span>
 <span class="sd">  geomeTRIC needs a starting Hessian, which it builds by finite differences of child</span>
 <span class="sd">  gradients (two per Cartesian coordinate). Those displaced gradients are not</span>
 <span class="sd">  optimizer steps, so ``results.frames`` leaves them out: it holds one frame per</span>
 <span class="sd">  structure the optimizer evaluated, the starting structure first, and each Hessian geomeTRIC computes is attached to the frame at its</span>
 <span class="sd">  geometry (``frame.results.hessian``).</span>
-<span class="sd">- ``&quot;hessian&quot;`` chooses when: ``&quot;first&quot;`` (the default) at the start,</span>
-<span class="sd">  ``&quot;first+last&quot;`` also at the end, which is how this example checks its result,</span>
-<span class="sd">  ``&quot;each&quot;`` at every step (costly).</span>
+<span class="sd">- ``"hessian"`` chooses when: ``"first"`` (the default) at the start,</span>
+<span class="sd">  ``"first+last"`` also at the end, which is how this example checks its result,</span>
+<span class="sd">  ``"each"`` at every step (costly).</span>
 <span class="sd">- Start close to the saddle point. This example starts from nearly planar ammonia;</span>
 <span class="sd">  its inversion transition state is planar, with one imaginary frequency.</span>
 <span class="sd">- A transition state has exactly one negative Hessian eigenvalue (one imaginary</span>
-<span class="sd">  frequency). The final frame&#39;s Hessian shows it, whatever the child program.</span>
+<span class="sd">  frequency). The final frame's Hessian shows it, whatever the child program.</span>
 <span class="sd">- The child program, coordinate systems, constraints, and QM/MM point charges work</span>
 <span class="sd">  as in optimization.py; swap the ``ProgramSpec`` for xtb, Psi4, TeraChem, ...</span>
 <span class="sd">- Transition-state steps use a small trust radius by default (``trust`` 0.01,</span>
 <span class="sd">  ``tmax`` 0.03 angstrom), so expect more steps than for a minimum.</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">qccompute</span><span class="w"> </span><span class="kn">import</span> <span class="n">compute</span>
@@ -1731,7 +1696,7 @@ with <code>python script.py</code>. They live in the repository's
 
 <span class="c1"># Ammonia near its planar inversion saddle point, coordinates in bohr.</span>
 <span class="n">structure</span> <span class="o">=</span> <span class="n">Structure</span><span class="p">(</span>
-    <span class="n">symbols</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;N&quot;</span><span class="p">,</span> <span class="s2">&quot;H&quot;</span><span class="p">,</span> <span class="s2">&quot;H&quot;</span><span class="p">,</span> <span class="s2">&quot;H&quot;</span><span class="p">],</span>
+    <span class="n">symbols</span><span class="o">=</span><span class="p">[</span><span class="s2">"N"</span><span class="p">,</span> <span class="s2">"H"</span><span class="p">,</span> <span class="s2">"H"</span><span class="p">,</span> <span class="s2">"H"</span><span class="p">],</span>
     <span class="n">geometry</span><span class="o">=</span><span class="p">[</span>
         <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">],</span>
         <span class="p">[</span><span class="mf">1.88</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">],</span>
@@ -1744,32 +1709,32 @@ with <code>python script.py</code>. They live in the repository's
 
 <span class="c1"># The program that computes energies and gradients: CREST with GFN2-xTB.</span>
 <span class="n">gradient_program</span> <span class="o">=</span> <span class="n">ProgramSpec</span><span class="p">(</span>
-    <span class="n">program</span><span class="o">=</span><span class="s2">&quot;crest&quot;</span><span class="p">,</span>
+    <span class="n">program</span><span class="o">=</span><span class="s2">"crest"</span><span class="p">,</span>
     <span class="n">calctype</span><span class="o">=</span><span class="n">CalcType</span><span class="o">.</span><span class="n">gradient</span><span class="p">,</span>
-    <span class="n">model</span><span class="o">=</span><span class="n">Model</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">&quot;gfn2&quot;</span><span class="p">),</span>
-    <span class="n">keywords</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;threads&quot;</span><span class="p">:</span> <span class="mi">1</span><span class="p">},</span>  <span class="c1"># add &quot;calculation&quot;: {&quot;level&quot;: [{&quot;alpb&quot;: &quot;water&quot;}]}</span>
+    <span class="n">model</span><span class="o">=</span><span class="n">Model</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">"gfn2"</span><span class="p">),</span>
+    <span class="n">keywords</span><span class="o">=</span><span class="p">{</span><span class="s2">"threads"</span><span class="p">:</span> <span class="mi">1</span><span class="p">},</span>  <span class="c1"># add "calculation": {"level": [{"alpb": "water"}]}</span>
 <span class="p">)</span>
 
 <span class="c1"># Psi4 instead (any gradient program works; see optimization.py for more):</span>
 <span class="c1"># gradient_program = ProgramSpec(</span>
-<span class="c1">#     program=&quot;psi4&quot;,</span>
+<span class="c1">#     program="psi4",</span>
 <span class="c1">#     calctype=CalcType.gradient,</span>
-<span class="c1">#     model=Model(method=&quot;wb97x-d&quot;, basis=&quot;def2-svp&quot;),</span>
-<span class="c1">#     cmdline_args=[&quot;-n&quot;, &quot;1&quot;, &quot;--memory&quot;, &quot;2GB&quot;],</span>
+<span class="c1">#     model=Model(method="wb97x-d", basis="def2-svp"),</span>
+<span class="c1">#     cmdline_args=["-n", "1", "--memory", "2GB"],</span>
 <span class="c1"># )</span>
 
 <span class="n">prog_input</span> <span class="o">=</span> <span class="n">ProgramInput</span><span class="p">(</span>
-    <span class="n">program</span><span class="o">=</span><span class="s2">&quot;geometric&quot;</span><span class="p">,</span>
+    <span class="n">program</span><span class="o">=</span><span class="s2">"geometric"</span><span class="p">,</span>
     <span class="n">calctype</span><span class="o">=</span><span class="n">CalcType</span><span class="o">.</span><span class="n">transition_state</span><span class="p">,</span>
     <span class="n">structure</span><span class="o">=</span><span class="n">structure</span><span class="p">,</span>
     <span class="n">subprograms</span><span class="o">=</span><span class="p">[</span><span class="n">gradient_program</span><span class="p">],</span>
     <span class="n">keywords</span><span class="o">=</span><span class="p">{</span>
-        <span class="s2">&quot;coordsys&quot;</span><span class="p">:</span> <span class="s2">&quot;tric&quot;</span><span class="p">,</span>  <span class="c1"># or &quot;dlc&quot;, &quot;prim&quot;, &quot;cart&quot;</span>
-        <span class="s2">&quot;maxiter&quot;</span><span class="p">:</span> <span class="mi">100</span><span class="p">,</span>
-        <span class="s2">&quot;convergence_set&quot;</span><span class="p">:</span> <span class="s2">&quot;gau&quot;</span><span class="p">,</span>  <span class="c1"># or &quot;gau_tight&quot;, ...</span>
-        <span class="s2">&quot;hessian&quot;</span><span class="p">:</span> <span class="s2">&quot;first+last&quot;</span><span class="p">,</span>  <span class="c1"># exact Hessians at the start and the end</span>
-        <span class="c1"># &quot;trust&quot;: 0.01,  # starting trust radius (angstrom)</span>
-        <span class="c1"># &quot;tmax&quot;: 0.03,  # largest trust radius (angstrom)</span>
+        <span class="s2">"coordsys"</span><span class="p">:</span> <span class="s2">"tric"</span><span class="p">,</span>  <span class="c1"># or "dlc", "prim", "cart"</span>
+        <span class="s2">"maxiter"</span><span class="p">:</span> <span class="mi">100</span><span class="p">,</span>
+        <span class="s2">"convergence_set"</span><span class="p">:</span> <span class="s2">"gau"</span><span class="p">,</span>  <span class="c1"># or "gau_tight", ...</span>
+        <span class="s2">"hessian"</span><span class="p">:</span> <span class="s2">"first+last"</span><span class="p">,</span>  <span class="c1"># exact Hessians at the start and the end</span>
+        <span class="c1"># "trust": 0.01,  # starting trust radius (angstrom)</span>
+        <span class="c1"># "tmax": 0.03,  # largest trust radius (angstrom)</span>
     <span class="p">},</span>
 <span class="p">)</span>
 
@@ -1779,36 +1744,36 @@ with <code>python script.py</code>. They live in the repository's
 <span class="p">)</span>
 
 <span class="n">results</span> <span class="o">=</span> <span class="n">output</span><span class="o">.</span><span class="n">results</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Frames (structures evaluated):&quot;</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">results</span><span class="o">.</span><span class="n">frames</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Transition-state energy (Hartree):&quot;</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">energies</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Transition-state structure (bohr):</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">final_structure</span><span class="o">.</span><span class="n">geometry</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Frames (structures evaluated):"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">results</span><span class="o">.</span><span class="n">frames</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Transition-state energy (Hartree):"</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">energies</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Transition-state structure (bohr):</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">final_structure</span><span class="o">.</span><span class="n">geometry</span><span class="p">)</span>
 
 <span class="c1"># Confirm the saddle point: exactly one negative eigenvalue of the final Hessian.</span>
 <span class="n">final_hessian</span> <span class="o">=</span> <span class="n">results</span><span class="o">.</span><span class="n">frames</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">results</span><span class="o">.</span><span class="n">hessian</span>
 <span class="n">eigenvalues</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">eigvalsh</span><span class="p">(</span><span class="n">final_hessian</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Negative Hessian eigenvalues:&quot;</span><span class="p">,</span> <span class="nb">int</span><span class="p">((</span><span class="n">eigenvalues</span> <span class="o">&lt;</span> <span class="o">-</span><span class="mf">1e-3</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="s2">&quot;(1 for a TS)&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Negative Hessian eigenvalues:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">((</span><span class="n">eigenvalues</span> <span class="o">&lt;</span> <span class="o">-</span><span class="mf">1e-3</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="s2">"(1 for a TS)"</span><span class="p">)</span>
 </code></pre></div>
 <h3 id="many-calculations-at-once">Many calculations at once<a class="headerlink" href="#many-calculations-at-once" title="Permanent link">&para;</a></h3>
 <p><a href="https://github.com/atomsforhumanity/qccodec/blob/master/examples/geometric/many_calculations.py"><code>examples/geometric/many_calculations.py</code></a></p>
-<div class="language-python highlight"><pre><span></span><code><span class="sd">&quot;&quot;&quot;geomeTRIC for many structures at once: optimizations run side by side.</span>
+<div class="language-python highlight"><pre><span></span><code><span class="sd">"""geomeTRIC for many structures at once: optimizations run side by side.</span>
 
 <span class="sd">Requires: what examples/geometric/optimization.py requires (geomeTRIC and CREST).</span>
 
 <span class="sd">How lists of Python calculations work (geomeTRIC, tblite, the ML potentials):</span>
 
 <span class="sd">- geomeTRIC runs in this process: it writes only in its calculation directory and</span>
-<span class="sd">  logs through one logger, so a list&#39;s optimizations run side by side in threads, and</span>
+<span class="sd">  logs through one logger, so a list's optimizations run side by side in threads, and</span>
 <span class="sd">  a program registered in this script can be its gradient program. tblite and the ML</span>
 <span class="sd">  potentials run in worker processes instead (``python -m qccompute.serve``), which</span>
 <span class="sd">  stay alive between calls until the runner closes; this script is never imported</span>
-<span class="sd">  again there and needs no ``if __name__ == &quot;__main__&quot;:`` guard.</span>
-<span class="sd">- A list is packed into the runner&#39;s threads (all the cores this process may use, or</span>
+<span class="sd">  again there and needs no ``if __name__ == "__main__":`` guard.</span>
+<span class="sd">- A list is packed into the runner's threads (all the cores this process may use, or</span>
 <span class="sd">  ``qccompute.Runner(threads=...)``): an optimization counts the threads of its</span>
-<span class="sd">  gradient program (CREST ``threads`` here). A worker sets each call&#39;s threads for</span>
+<span class="sd">  gradient program (CREST ``threads`` here). A worker sets each call's threads for</span>
 <span class="sd">  PyTorch and the BLAS and OpenMP runtimes, so numpy does not start a thread per core.</span>
 <span class="sd">- The gradient calculations run inside each optimization, through the runner.</span>
 <span class="sd">- Failures are reported as for any list: see examples/xtb/many_calculations.py.</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
@@ -1821,9 +1786,9 @@ with <code>python script.py</code>. They live in the repository's
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">jiggled</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Structure</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;The starting water with every coordinate moved by up to 0.2 bohr.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""The starting water with every coordinate moved by up to 0.2 bohr."""</span>
     <span class="k">return</span> <span class="n">Structure</span><span class="p">(</span>
-        <span class="n">symbols</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;O&quot;</span><span class="p">,</span> <span class="s2">&quot;H&quot;</span><span class="p">,</span> <span class="s2">&quot;H&quot;</span><span class="p">],</span>
+        <span class="n">symbols</span><span class="o">=</span><span class="p">[</span><span class="s2">"O"</span><span class="p">,</span> <span class="s2">"H"</span><span class="p">,</span> <span class="s2">"H"</span><span class="p">],</span>
         <span class="n">geometry</span><span class="o">=</span><span class="p">[</span>
             <span class="p">[</span><span class="n">x</span> <span class="o">+</span> <span class="n">random</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="o">-</span><span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">atom</span><span class="p">]</span> <span class="k">for</span> <span class="n">atom</span> <span class="ow">in</span> <span class="n">start_geometry</span>
         <span class="p">],</span>
@@ -1831,18 +1796,18 @@ with <code>python script.py</code>. They live in the repository's
 
 
 <span class="n">gradient_program</span> <span class="o">=</span> <span class="n">ProgramSpec</span><span class="p">(</span>
-    <span class="n">program</span><span class="o">=</span><span class="s2">&quot;crest&quot;</span><span class="p">,</span>
+    <span class="n">program</span><span class="o">=</span><span class="s2">"crest"</span><span class="p">,</span>
     <span class="n">calctype</span><span class="o">=</span><span class="n">CalcType</span><span class="o">.</span><span class="n">gradient</span><span class="p">,</span>
-    <span class="n">model</span><span class="o">=</span><span class="n">Model</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">&quot;gfn2&quot;</span><span class="p">),</span>
-    <span class="n">keywords</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;threads&quot;</span><span class="p">:</span> <span class="mi">1</span><span class="p">},</span>  <span class="c1"># threads for each gradient, packed into the runner&#39;s</span>
+    <span class="n">model</span><span class="o">=</span><span class="n">Model</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">"gfn2"</span><span class="p">),</span>
+    <span class="n">keywords</span><span class="o">=</span><span class="p">{</span><span class="s2">"threads"</span><span class="p">:</span> <span class="mi">1</span><span class="p">},</span>  <span class="c1"># threads for each gradient, packed into the runner's</span>
 <span class="p">)</span>
 <span class="n">inputs</span> <span class="o">=</span> <span class="p">[</span>
     <span class="n">ProgramInput</span><span class="p">(</span>
-        <span class="n">program</span><span class="o">=</span><span class="s2">&quot;geometric&quot;</span><span class="p">,</span>
+        <span class="n">program</span><span class="o">=</span><span class="s2">"geometric"</span><span class="p">,</span>
         <span class="n">calctype</span><span class="o">=</span><span class="n">CalcType</span><span class="o">.</span><span class="n">optimization</span><span class="p">,</span>
         <span class="n">structure</span><span class="o">=</span><span class="n">jiggled</span><span class="p">(),</span>
         <span class="n">subprograms</span><span class="o">=</span><span class="p">[</span><span class="n">gradient_program</span><span class="p">],</span>
-        <span class="n">keywords</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;maxiter&quot;</span><span class="p">:</span> <span class="mi">100</span><span class="p">},</span>
+        <span class="n">keywords</span><span class="o">=</span><span class="p">{</span><span class="s2">"maxiter"</span><span class="p">:</span> <span class="mi">100</span><span class="p">},</span>
     <span class="p">)</span>
     <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
 <span class="p">]</span>
@@ -1856,14 +1821,14 @@ with <code>python script.py</code>. They live in the repository's
 <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">output</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">outputs</span><span class="p">):</span>
     <span class="n">results</span> <span class="o">=</span> <span class="n">output</span><span class="o">.</span><span class="n">results</span>
     <span class="nb">print</span><span class="p">(</span>
-        <span class="sa">f</span><span class="s2">&quot;Optimization </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">results</span><span class="o">.</span><span class="n">frames</span><span class="p">)</span><span class="si">}</span><span class="s2"> frames, final energy &quot;</span>
-        <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">results</span><span class="o">.</span><span class="n">energies</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">.8f</span><span class="si">}</span><span class="s2"> Hartree&quot;</span>
+        <span class="sa">f</span><span class="s2">"Optimization </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">results</span><span class="o">.</span><span class="n">frames</span><span class="p">)</span><span class="si">}</span><span class="s2"> frames, final energy "</span>
+        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">results</span><span class="o">.</span><span class="n">energies</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">.8f</span><span class="si">}</span><span class="s2"> Hartree"</span>
     <span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Four optimizations side by side: </span><span class="si">{</span><span class="n">elapsed</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> s&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Four optimizations side by side: </span><span class="si">{</span><span class="n">elapsed</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> s"</span><span class="p">)</span>
 </code></pre></div>
 <h3 id="irc">IRC<a class="headerlink" href="#irc" title="Permanent link">&para;</a></h3>
 <p><a href="https://github.com/atomsforhumanity/qccodec/blob/master/examples/geometric/irc.py"><code>examples/geometric/irc.py</code></a></p>
-<div class="language-python highlight"><pre><span></span><code><span class="sd">&quot;&quot;&quot;geomeTRIC intrinsic reaction coordinate (IRC) driving another program&#39;s gradients.</span>
+<div class="language-python highlight"><pre><span></span><code><span class="sd">"""geomeTRIC intrinsic reaction coordinate (IRC) driving another program's gradients.</span>
 
 <span class="sd">Requires: ``pip install qccompute[qccodec] qccodec[geometric]`` (geomeTRIC itself) and the</span>
 <span class="sd">gradient program on PATH. This example uses CREST for fast GFN2-xTB gradients:</span>
@@ -1872,62 +1837,64 @@ with <code>python script.py</code>. They live in the repository's
 <span class="sd">Notes for geomeTRIC IRCs (https://geometric.readthedocs.io/):</span>
 
 <span class="sd">- ``CalcType.irc`` follows the IRC down both sides of the transition state in</span>
-<span class="sd">  ``structure``, forward first, then backward. geomeTRIC needs the saddle&#39;s Hessian,</span>
+<span class="sd">  ``structure``, forward first, then backward. geomeTRIC needs the saddle's Hessian,</span>
 <span class="sd">  which it computes by finite differences of child gradients (6N of them) and which is</span>
 <span class="sd">  attached to the transition-state frame.</span>
 <span class="sd">- ``results`` is a ``PathData``: ``frames`` are the points geomeTRIC accepted, from</span>
 <span class="sd">  the end of its backward branch, through the transition state (``ts_index``), to the</span>
-<span class="sd">  end of its forward branch. Each frame is the child&#39;s calculation at that point;</span>
+<span class="sd">  end of its forward branch. Each frame is the child's calculation at that point;</span>
 <span class="sd">  rejected trial steps are left out. ``forward_barrier`` and ``reverse_barrier`` are</span>
-<span class="sd">  the transition state&#39;s energy above the first and last frames, in Hartree.</span>
-<span class="sd">- Once a branch&#39;s IRC has converged, geomeTRIC switches to minimizing, so the ends are</span>
-<span class="sd">  minima. ``&quot;irc_direction&quot;: &quot;forward&quot;`` (or ``&quot;backward&quot;``) runs one branch only.</span>
+<span class="sd">  the transition state's energy above the first and last frames, in Hartree.</span>
+<span class="sd">- Once a branch's IRC has converged, geomeTRIC switches to minimizing, so the ends are</span>
+<span class="sd">  minima. ``"irc_direction": "forward"`` (or ``"backward"``) runs one branch only.</span>
 <span class="sd">- ``trust`` sets the IRC step size (angstrom); ``maxiter`` limits each direction.</span>
-<span class="sd">- The codec keeps the path in the input&#39;s frame, removing the small rigid drift of</span>
-<span class="sd">  geomeTRIC&#39;s internal-coordinate steps.</span>
+<span class="sd">- The codec keeps the path in the input's frame, removing the small rigid drift of</span>
+<span class="sd">  geomeTRIC's internal-coordinate steps.</span>
 <span class="sd">- Any program with gradients works as the child (examples/geometric/optimization.py</span>
 <span class="sd">  shows xtb, Psi4, and TeraChem).</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">qccompute</span><span class="w"> </span><span class="kn">import</span> <span class="n">compute</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">qcdata</span><span class="w"> </span><span class="kn">import</span> <span class="n">CalcType</span><span class="p">,</span> <span class="n">Model</span><span class="p">,</span> <span class="n">ProgramInput</span><span class="p">,</span> <span class="n">ProgramSpec</span><span class="p">,</span> <span class="n">Structure</span>
 
 <span class="c1"># The HCN &lt;-&gt; HNC transition state (GFN2-xTB), coordinates in bohr.</span>
 <span class="n">transition_state</span> <span class="o">=</span> <span class="n">Structure</span><span class="p">(</span>
-    <span class="n">symbols</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;C&quot;</span><span class="p">,</span> <span class="s2">&quot;N&quot;</span><span class="p">,</span> <span class="s2">&quot;H&quot;</span><span class="p">],</span>
+    <span class="n">symbols</span><span class="o">=</span><span class="p">[</span><span class="s2">"C"</span><span class="p">,</span> <span class="s2">"N"</span><span class="p">,</span> <span class="s2">"H"</span><span class="p">],</span>
     <span class="n">geometry</span><span class="o">=</span><span class="p">[[</span><span class="mf">0.017</span><span class="p">,</span> <span class="mf">0.036</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">2.283</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.137</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">]],</span>
     <span class="n">charge</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
     <span class="n">multiplicity</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
 <span class="p">)</span>
 
 <span class="n">prog_input</span> <span class="o">=</span> <span class="n">ProgramInput</span><span class="p">(</span>
-    <span class="n">program</span><span class="o">=</span><span class="s2">&quot;geometric&quot;</span><span class="p">,</span>
+    <span class="n">program</span><span class="o">=</span><span class="s2">"geometric"</span><span class="p">,</span>
     <span class="n">calctype</span><span class="o">=</span><span class="n">CalcType</span><span class="o">.</span><span class="n">irc</span><span class="p">,</span>
     <span class="n">structure</span><span class="o">=</span><span class="n">transition_state</span><span class="p">,</span>
     <span class="n">subprograms</span><span class="o">=</span><span class="p">[</span>
         <span class="n">ProgramSpec</span><span class="p">(</span>
-            <span class="n">program</span><span class="o">=</span><span class="s2">&quot;crest&quot;</span><span class="p">,</span>
+            <span class="n">program</span><span class="o">=</span><span class="s2">"crest"</span><span class="p">,</span>
             <span class="n">calctype</span><span class="o">=</span><span class="n">CalcType</span><span class="o">.</span><span class="n">gradient</span><span class="p">,</span>
-            <span class="n">model</span><span class="o">=</span><span class="n">Model</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">&quot;gfn2&quot;</span><span class="p">),</span>
-            <span class="n">keywords</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;threads&quot;</span><span class="p">:</span> <span class="mi">1</span><span class="p">},</span>
+            <span class="n">model</span><span class="o">=</span><span class="n">Model</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">"gfn2"</span><span class="p">),</span>
+            <span class="n">keywords</span><span class="o">=</span><span class="p">{</span><span class="s2">"threads"</span><span class="p">:</span> <span class="mi">1</span><span class="p">},</span>
         <span class="p">)</span>
     <span class="p">],</span>
     <span class="n">keywords</span><span class="o">=</span><span class="p">{</span>
-        <span class="s2">&quot;maxiter&quot;</span><span class="p">:</span> <span class="mi">300</span><span class="p">,</span>  <span class="c1"># maximum steps per direction</span>
-        <span class="c1"># &quot;trust&quot;: 0.05,  # IRC step size (angstrom)</span>
-        <span class="c1"># &quot;irc_direction&quot;: &quot;forward&quot;,  # or &quot;backward&quot;; both by default</span>
+        <span class="s2">"maxiter"</span><span class="p">:</span> <span class="mi">300</span><span class="p">,</span>  <span class="c1"># maximum steps per direction</span>
+        <span class="c1"># "trust": 0.05,  # IRC step size (angstrom)</span>
+        <span class="c1"># "irc_direction": "forward",  # or "backward"; both by default</span>
     <span class="p">},</span>
 <span class="p">)</span>
 
 <span class="n">output</span> <span class="o">=</span> <span class="n">compute</span><span class="p">(</span><span class="n">prog_input</span><span class="p">)</span>
 <span class="n">path</span> <span class="o">=</span> <span class="n">output</span><span class="o">.</span><span class="n">results</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Frames:&quot;</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">path</span><span class="o">.</span><span class="n">frames</span><span class="p">),</span> <span class="s2">&quot;transition state at&quot;</span><span class="p">,</span> <span class="n">path</span><span class="o">.</span><span class="n">ts_index</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Forward barrier: </span><span class="si">{</span><span class="n">path</span><span class="o">.</span><span class="n">forward_barrier</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">627.5095</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> kcal/mol&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Reverse barrier: </span><span class="si">{</span><span class="n">path</span><span class="o">.</span><span class="n">reverse_barrier</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">627.5095</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> kcal/mol&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Backward end (bohr):</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">path</span><span class="o">.</span><span class="n">frames</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">structure</span><span class="o">.</span><span class="n">geometry</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Forward end (bohr):</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">path</span><span class="o">.</span><span class="n">frames</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">structure</span><span class="o">.</span><span class="n">geometry</span><span class="p">)</span>
-<span class="c1"># Save the path, e.g. to view in a molecule viewer: path.save(&quot;irc.xyz&quot;)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Frames:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">path</span><span class="o">.</span><span class="n">frames</span><span class="p">),</span> <span class="s2">"transition state at"</span><span class="p">,</span> <span class="n">path</span><span class="o">.</span><span class="n">ts_index</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Forward barrier: </span><span class="si">{</span><span class="n">path</span><span class="o">.</span><span class="n">forward_barrier</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">627.5095</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> kcal/mol"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Reverse barrier: </span><span class="si">{</span><span class="n">path</span><span class="o">.</span><span class="n">reverse_barrier</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">627.5095</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> kcal/mol"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Backward end (bohr):</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">path</span><span class="o">.</span><span class="n">frames</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">structure</span><span class="o">.</span><span class="n">geometry</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Forward end (bohr):</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">path</span><span class="o">.</span><span class="n">frames</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">structure</span><span class="o">.</span><span class="n">geometry</span><span class="p">)</span>
+<span class="c1"># Save the path, e.g. to view in a molecule viewer: path.save("irc.xyz")</span>
 </code></pre></div>
+
+
 
 
 
@@ -1966,8 +1933,8 @@ with <code>python script.py</code>. They live in the repository's
   
   
     Made with
-    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
-      Material for MkDocs
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
     </a>
   
 </div>
@@ -1977,20 +1944,26 @@ with <code>python script.py</code>. They live in the repository's
 </footer>
       
     </div>
-    <div class="md-dialog" data-md-component="dialog">
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
       <div class="md-dialog__inner md-typeset"></div>
     </div>
     
-      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+      
+<div class="md-progress" data-md-component="progress" role="progressbar" aria-label="Loading"></div>
     
     
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.tabs.link", "content.code.annotate", "content.code.copy", "announce.dismiss", "navigation.tabs", "navigation.instant", "navigation.instant.prefetch", "navigation.instant.preview", "navigation.instant.progress", "navigation.path", "navigation.sections", "navigation.top", "navigation.tracking", "search.suggest", "toc.follow"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.tabs.link","content.code.annotate","content.code.copy","announce.dismiss","navigation.tabs","navigation.instant","navigation.instant.prefetch","navigation.instant.preview","navigation.instant.progress","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.suggest","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"default":"latest","provider":"mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.6e080b7b.min.js"></script>
+      
       
     
   </body>
