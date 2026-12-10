@@ -1,7 +1,8 @@
 """Psi4 transition-state search with optking.
 
 Requires: ``pip install qccompute[qccodec]`` and Psi4 on PATH, e.g.
-``conda install -c conda-forge psi4``.
+``conda install -c conda-forge psi4 dftd3-python`` (dftd3-python for D3 dispersion,
+as in "wb97x-d3bj").
 
 Notes for Psi4 transition-state searches:
 
@@ -37,7 +38,7 @@ prog_input = ProgramInput(
     program="psi4",
     calctype=CalcType.transition_state,
     structure=structure,
-    model=Model(method="wb97x-d", basis="def2-svp"),
+    model=Model(method="wb97x-d3bj", basis="def2-tzvp"),
     keywords={
         "geom_maxiter": 50,
         # "full_hess_every": 3,  # recompute the exact Hessian every 3 steps

@@ -8,9 +8,11 @@ Psi4. The script calls the Psi4 driver for the calculation type and writes
 
 Inputs map to Psi4 as follows:
 
-- ``model.method`` and ``model.basis`` form the method string, e.g. ``"wb97x-d/def2-svp"``
-  for ``psi4.energy("wb97x-d/def2-svp")``. Leave ``basis`` empty for composite methods or to
-  set ``basis`` in ``keywords``.
+- ``model.method`` and ``model.basis`` form the method string, e.g. ``"wb97x-d3bj/def2-tzvp"``
+  for ``psi4.energy("wb97x-d3bj/def2-tzvp")``. Leave ``basis`` empty for composite methods or to
+  set ``basis`` in ``keywords``. D3 dispersion (``-d3bj``, ``-d3zero``) needs the
+  ``dftd3-python`` package beside Psi4 (``conda install -c conda-forge dftd3-python``);
+  without it Psi4 stops with "Program s-dftd3 ... cannot be found".
 - ``keywords`` go to ``psi4.set_options`` unchanged, so every Psi4 option and its
   module-scoped form (``"scf__maxiter"``) works as in Psi4's documentation. Two
   kinds of keyword are not Psi4 options and are routed instead:
@@ -195,7 +197,7 @@ def encode(inp: ProgramInput) -> SubprocessInput:
     """
     if inp.model is None:
         raise EncoderError(
-            "psi4 requires a model, e.g. {'method': 'wb97x-d', 'basis': 'def2-svp'}."
+            "psi4 requires a model, e.g. {'method': 'wb97x-d3bj', 'basis': 'def2-tzvp'}."
         )
     method = inp.model.method
     if inp.model.basis:

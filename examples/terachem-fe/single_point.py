@@ -52,7 +52,9 @@ prog_input = ProgramInput(
     program="terachem-fe",
     calctype=calctype,
     structure=structure,
-    model=Model(method="wb97xd3", basis="def2-svp"),  # e.g. "b3lyp"/"6-31gss"
+    model=Model(
+        method="wb97xd3", basis="def2-svp"
+    ),  # wB97X-D3: TeraChem has no wB97X-D3BJ
     keywords={
         # tc.in options, as strings TeraChem understands:
         "purify": "no",

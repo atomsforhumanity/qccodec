@@ -35,7 +35,7 @@ prog_input = ProgramInput(
     structure=structure,
     # Simple-input words after the method: convergence preset, solvent, ...
     model=Model(
-        method="wB97X-D3 TightOpt", basis="def2-SVP"
+        method="wB97X-D3BJ TightOpt", basis="def2-TZVP"
     ),  # add "CPCM(water)" for solvent
     keywords={
         "maxcore": 1000,  # memory per process, MB
